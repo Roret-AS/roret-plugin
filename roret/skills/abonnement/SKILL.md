@@ -167,7 +167,8 @@ odoo_call_button("sale.subscription", "action_start_subscription", ids=[<id>, <i
 
 Kortet kan vise metodenavnet «action_start_subscription». Si til brukeren at
 det er starten. Brukeren kan også starte en avtale selv: Abonnementer →
-Abonnementer → avtalen → klikk **Pågår** i statuslinja øverst.
+Abonnementer → avtalen → **Klar til start**, og så **Start nå**. Statuslinja kan
+ikke klikkes.
 
 En avtale som startes, får startdato i dag og neste fakturadato i dag.
 
@@ -178,7 +179,7 @@ jobben. Claude kontrollerer og bokfører etter ja.
 
 Den daglige jobben lager fakturaen for avtalene som pågår og har neste
 fakturadato i dag eller tidligere. Vil brukeren ha fakturaen med en gang: Abonnementer →
-Abonnementer → avtalen → **Opprett faktura**. Knappen kan ikke trykkes
+Abonnementer → avtalen → **Fakturer nå**. Knappen kan ikke trykkes
 herfra. Trykk den bare én gang per avtale.
 
 Med faktureringsmåten Utkast:
