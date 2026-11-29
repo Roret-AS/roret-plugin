@@ -9,6 +9,16 @@ Gi et ærlig bilde av pengene framover. Skill mellom det som står i
 regnskapet (fakta) og det du anslår (estimat). Bruk `firmaprofil` for
 selskap, MVA-termin, lønnsdag og kontoene for trekk og avgift.
 
+## Har kunden Roret Cloud: start med prognosen
+
+`likviditetsprognose(company_id=<id>)` gir saldoen om 7, 30 og 90 dager med
+hver post den bygger på, de samme tallene som dashbordet i Regnskap. Bruk den
+i stedet for steg 1–3 når den finnes. Vis tabellen per horisont, laveste
+saldo og eventuell første dag i minus, og si hvilke lag som er med
+(`lag`) og hvilke poster som er `anslag`. Forsinkede kundefakturaer er av
+som standard: hent dem med `lag=["forsinket"]` og vis dem for seg.
+Finnes ikke verktøyet (Roret for Odoo), følg stegene under.
+
 ## Steg 1: Hent tallene (parallelt der du kan)
 
 La `d30` være i dag + 30 dager og `d60` i dag + 60 dager.
