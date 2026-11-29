@@ -52,6 +52,14 @@ For de 5–10 viktigste (etter beløp og alvor), les siste historikk:
 Avslutt med et kort avsnitt: hva som haster mest, og om prognosen ser
 realistisk ut. Dette er ledelsestall (`roret-prinsipper` §7).
 
+Har kunden Roret Cloud, gir `salgsprognose(company_id=<id>, trenger_deg=True)`
+prognosen for måneden, kvartalet og året, de samme tallene som CRM-dashbordet.
+Hver salgsmulighet har ett beløp etter verdistigen (ordre, sendt tilbud,
+utkast, anslag), vektet med selskapets målte treffrate. Bruk den i stedet
+for å summere `expected_revenue`, si hvilke lag som er med (`lag`), og ta med
+merknadene. `trenger_deg` gir kortene fra dashbordet med id-ene de gjelder.
+Finnes ikke verktøyet (Roret for Odoo), bruk tabellen over.
+
 ## Steg 4: Gjør forslagene om til handling
 
 Spør hvilke forslag som skal gjennomføres. For hvert ja:
