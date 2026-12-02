@@ -44,12 +44,19 @@ Foreslå ett til fem innlegg: kanal, tidspunkt og tekst.
 
 ## Steg 3: Bildene
 
-Assistent lager ikke bilder. Finn dem i Odoo, for eksempel i
+Bruk kundens egne bilder. Finn dem i Odoo, for eksempel i
 dokumentarkivet med `finn_dokumenter(query=<tekst>)`, eller blant
 vedleggene:
 `odoo_search_read("ir.attachment", [["mimetype", "like", "image/"], ["name", "ilike", <tekst>]], ["id", "name"])`.
 Til Instagram: bruk `["mimetype", "=", "image/jpeg"]` i stedet. Spør brukeren
 når du ikke finner et passende bilde.
+
+Skal bildet ha tekst, logo eller et produkt fra varekortet, lag det med
+bildemotoren: les `bildeformater`, og kall `lag_bilder` med kanalens format
+(for eksempel `linkedin_innlegg_kvadrat` eller `instagram_staende`), bildene
+som `bilder` (med lisens) og en mal eller egen HTML. Bilder som består
+regelsjekken, får `vedlegg_ider` i svaret; bruk dem som `bilde_ids` under.
+Står det et funn med nivå «feil», er ingenting lagret: rett det og prøv igjen.
 
 ## Steg 4: Legg dem i kalenderen
 
