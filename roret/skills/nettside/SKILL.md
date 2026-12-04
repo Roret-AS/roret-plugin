@@ -1,6 +1,6 @@
 ---
 name: nettside
-description: Bygger og endrer nettsiden i Odoo: sider, skjemaer, kalkulatorer, bilder, menyer, omdirigeringer, SEO og kode i head. Bruk når brukeren vil lage en ny side, endre tekst, legge til et skjema eller en kalkulator, eller rydde i menyen.
+description: Bygger og endrer nettsiden i Odoo av faste seksjoner med kundens farger og skrift: sider, skjemaer, kalkulatorer, bilder, menyer, omdirigeringer, SEO og kode i head. Bruk når brukeren vil lage en ny side, endre tekst, legge til et skjema eller en kalkulator, eller rydde i menyen.
 ---
 
 # Nettside
@@ -17,11 +17,21 @@ Skriveregler: `roret-prinsipper`.
 hent_nettsted()
 hent_nettsted(website_id=<id>)
 les_nettside(website_id=<id>, url="/")
+hent_nettsideseksjoner(website_id=<id>)
 ```
 
 Svaret fra `les_nettside` har `versjon`, og `spraak_ulike` sier om et annet språk
-har egen tekst. Følg det som finnes: fargene, klassene og oppbyggingen på sidene
-nettstedet har fra før.
+har egen tekst.
+
+`hent_nettsideseksjoner` gir seksjonene sidene bygges av, og kundens tema:
+fargene, skriften og logoen fra selskapets merkevare i Odoo, med kontrasten regnet
+ut. Seksjonene er `topp`, `tekst_bilde`, `kort`, `priser`, `sporsmal`, `skjema` og
+`referanser`. Hver har `bruk` (når den passer), `variasjon` (hva som kan gjentas
+eller tas bort), `felt` (hva hver `[[plassholder]]` skal ha) og `html`.
+`tema.kilde` sier for `primaer`, `sekundaer` og `skrift` om verdien kom fra
+selskapet eller er `standard`. Står noen av dem på `standard`, si til brukeren
+hva som mangler: det settes i dokumentoppsettet for selskapet, og gjelder da også
+fakturaene og tilbudene.
 
 ## Steg 2: Endre
 
@@ -34,15 +44,40 @@ lagre_nettside(website_id=<id>, url="/", versjon=<versjon>, endringer=[
 ])
 ```
 
-**Ny side:** `innhold` er det som skal stå i siden. Verktøyet pakker det inn i
-nettstedets layout. En ny side er upublisert til du sier noe annet, så vis den
-til brukeren før du publiserer.
+**Temaet først:** legg `tema_kode` i `<head>` før den første siden med seksjoner.
+Les koden som står der, og legg temaet til med en endring. Står det en
+`<style id="roret-tema">` der fra før, bytt hele den med den nye.
+
+```
+les_nettside(website_id=<id>, felt="head")
+lagre_nettstedkode(website_id=<id>, felt="head", innhold=<det som sto der + tema_kode>,
+                   versjon=<versjon>)
+```
+
+**Ny side:** sett den sammen av seksjonene, i den rekkefølgen leseren trenger dem:
+`topp` først (den har sidens eneste `<h1>`), og et `skjema` eller en tydelig knapp
+til slutt. Bytt hver `[[plassholder]]` med tekst, og skriv `&amp;` for `&`. Ingen
+`[[ ]]` skal stå igjen. Hvert bilde har alt-tekst som sier hva det viser. Ikke
+legg farger, skrifter eller `style` i seksjonene: fargene kommer fra temaet.
+Priser hentes fra Odoo, aldri fra hukommelsen.
+
+Fri HTML bare når ingen seksjon passer. Bruk da `<section class="rt">` med
+`container`, `row` og `col-12 col-lg-*`, og klassene `rt-knapp`, `rt-ingress` og
+`rt-flate`, så den får temaet og virker på mobil.
+
+`innhold` er det som skal stå i siden. Verktøyet pakker det inn i nettstedets
+layout. En ny side er upublisert til du sier noe annet, så vis den til brukeren
+før du publiserer.
 
 ```
 lagre_nettside(website_id=<id>, url="/borettslag/brann", navn="Brann",
-               innhold="<section>…</section>", seo_tittel="…", seo_beskrivelse="…")
+               innhold="<section class=\"rt rt-topp …\">…</section>…",
+               seo_tittel="…", seo_beskrivelse="…")
 lagre_nettside(website_id=<id>, url="/borettslag/brann", publisert=True)
 ```
+
+**En side som fantes før seksjonene:** endre den med `endringer` slik den er bygget.
+Bygg den om med seksjonene bare når brukeren ber om det.
 
 **Bilder:** last opp først, og bruk adressen du får tilbake. Ligger bildet på
 nett, gi `url`: Roret henter det selv, så fila går ikke gjennom samtalen.
@@ -54,15 +89,10 @@ last_opp_nettsidebilde(website_id=<id>, navn="brann.webp", url="https://…/bran
 last_opp_nettsidebilde(website_id=<id>, navn="ikon.png", innhold_base64=<base64>)
 ```
 
-**Skjemaer** som sender til Odoo, trenger CSRF-tokenet:
-
-```html
-<form action="/website/form/" method="post" class="s_website_form"
-      data-model_name="crm.lead" data-success-mode="redirect" data-success-page="/takk">
-  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-  …
-</form>
-```
+**Skjemaer:** bruk seksjonen `skjema`. Den sender til CRM med Odoos eget skjema og
+har CSRF-tokenet. Feltnavnene er feltene i `crm.lead` og må ikke døpes om. Lag
+takkesiden den sender til (`skjema_takk`) før skjemaet publiseres. Avkrysning for
+samtykke til markedsføring kan ikke lages her, fordi den er Rorets samtykkeboks.
 
 **Header, footer og annet på alle sidene:** `lagre_nettsidedel`, med `arver_fra`
 og `<xpath>`. `position="before"` og `"after"` på en enkel XPath (`//main`,
@@ -98,4 +128,5 @@ Enterprise-moduler leses og arves ikke.
 ## Steg 3: Sjekk
 
 Åpne siden anonymt, på mobil og på PC, og se at den ser riktig ut før du sier at
-den er ferdig. Si hva du endret, og lenk til siden.
+den er ferdig: at toppen og knappene har kundens farger, at kortene stables på
+mobil, og at skjemaet sendes. Si hva du endret, og lenk til siden.
