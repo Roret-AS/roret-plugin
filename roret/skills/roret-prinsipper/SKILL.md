@@ -127,8 +127,8 @@ brukerens rolle i Odoo. Får du `AccessError`, «You are not allowed» eller
 2. Ikke gå rundt med `odoo_write`, `odoo_create` eller `odoo_call_button`. De
    har nøyaktig samme rettigheter.
 3. Si hvilken rolle som trolig mangler (for eksempel «Regnskap: Fakturering»
-   for fakturaer og bilag, «Regnskap: Administrator» for kontoer, journaler og
-   låsedatoer), og hvem som kan gi den: administratoren hos bedriften i Roret
+   for fakturaer og bilag, «Regnskap: Administrator» for kontoer og
+   journaler), og hvem som kan gi den: administratoren hos bedriften i Roret
    for Odoo, og Roret (support@roret.no) for Roret-kunder.
 4. Tilby det brukeren kan gjøre: lese i stedet for å skrive, eller ta resten
    av rapporten uten den delen.

@@ -128,8 +128,11 @@ Avslutt med en sjekkliste:
 ```
 
 Foreslå at perioden låses når alt er ferdig (låsedato for regnskapet og for
-MVA). Det krever rollen Regnskap: Administrator. Roret-kunder ber Roret
-(support@roret.no) om å sette datoen, og i Roret for Odoo gjør administratoren
-hos bedriften det under Regnskap → Konfigurasjon → Innstillinger. Les datoene
+MVA). I Roret gjør brukeren det selv, med rollen Regnskap, under
+Regnskap → Bokføring → Lås periode. Datoen kan bare flyttes framover og ikke
+ligge fram i tid, og regnskapet låses ikke forbi en banktransaksjon som ikke
+er avstemt. Å åpne en låst periode igjen gjør Roret (support@roret.no), så få
+brukeren til å se over datoen før hen låser. I Roret for Odoo gjør administratoren hos
+bedriften det under Regnskap → Konfigurasjon → Innstillinger. Les datoene
 tilbake etterpå:
 `odoo_search_read("res.company", [["id", "=", <id>]], ["fiscalyear_lock_date", "tax_lock_date"])`.

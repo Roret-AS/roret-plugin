@@ -87,11 +87,14 @@ være aktiv i Roret med kurser før noe føres:
 odoo_search_read("res.currency", [["active", "in", [true, false]], ["name", "in", ["EUR", "USD"]]], ["name", "active"])
 ```
 
-En valuta som ikke er aktiv, kan ikke brukeren slå på selv: Roret-kunder ber
-Roret, og i Roret for Odoo gjør administratoren det. Kursene henter Roret fra
-Norges Bank fra 1. januar året før. En åpen post som er eldre, eller som ble
-ført til en annen kurs i det gamle systemet, får kursen satt på fakturaen
-(steg 11).
+En valuta som ikke er aktiv, slår brukeren på selv i Roret, med rollen
+Regnskap: Regnskap → Bokføring → Valutakurser, «Slå på en valuta». Lista der
+har valutaene Norges Bank noterer. En annen valuta ber Roret-kunder Roret om,
+sammen med kursen. I Roret for Odoo gjør administratoren det. Kursene henter
+Roret fra Norges Bank fra 1. januar året før, i løpet av noen minutter etter
+at valutaen er slått på. Les valutaen og en kurs tilbake før noe føres. En
+åpen post som er eldre, eller som ble ført til en annen kurs i det gamle
+systemet, får kursen satt på fakturaen (steg 11).
 
 ## Steg 6: Bankkontoer og bankjournaler
 
@@ -301,9 +304,12 @@ grønn eller rød, og hvem som godkjente. Last den opp i arkivet med
 ## Steg 13: Lås perioden
 
 Når rapporten er godkjent, skal alt før byttedatoen låses, så ingen fører i
-migreringsperioden ved en feil. Låsedatoene settes av brukeren i Odoo
-(Regnskap → Konfigurasjon → Innstillinger, Låsedatoer): `<D-1>` for alle og
-for MVA. Les dem tilbake:
+migreringsperioden ved en feil. Brukeren setter låsedatoene selv: i Roret
+under Regnskap → Bokføring → Lås periode (rollen Regnskap), i Roret for Odoo
+under Regnskap → Konfigurasjon → Innstillinger, Låsedatoer. `<D-1>` for
+regnskapet og for MVA. I Roret kan kunden bare flytte datoen framover, og å
+åpne perioden igjen gjør Roret, så lås først når rapporten er godkjent. Les
+datoene tilbake:
 
 ```
 odoo_search_read("res.company", [["id", "=", <C>]], ["fiscalyear_lock_date", "tax_lock_date"])

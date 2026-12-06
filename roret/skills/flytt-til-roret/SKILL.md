@@ -60,31 +60,30 @@ abonnementene fra HubSpot, og ikke regnskapet, følg
    blir åpningsbalansen foreløpig, og det kommer et korreksjonsbilag senere.
    Kunden må beholde tilgang til det gamle systemet til årsregnskap og
    skattemelding er levert.
-7. **Det Roret gjør for Roret-kunder:** å opprette kontoer og journaler, å
-   sette kontonummer og valuta på en journal, å slå på en valuta og å sette
-   låsedatoer krever rollen Regnskap: Administrator. Kundens administrator i
-   Roret har Regnskap, men ikke den rollen, så Roret gjør disse stegene. I
-   Roret for Odoo gjør administratoren hos bedriften dem.
+7. **Det Roret gjør for Roret-kunder:** å opprette kontoer og journaler og å
+   sette kontonummer og valuta på en journal krever rollen Regnskap:
+   Administrator. Kundens administrator i Roret har Regnskap, men ikke den
+   rollen, så Roret gjør disse stegene. I Roret for Odoo gjør administratoren
+   hos bedriften dem. Å slå på en valuta Norges Bank noterer og å låse
+   perioden gjør brukeren selv i Roret, med rollen Regnskap.
 
    | Steg | Det Roret gjør |
    |---|---|
    | 4 | Oppretter de nye kontoene og overgangskontoen 1599 |
-   | 6 | Oppretter bankjournalene som mangler, setter kontonummeret og valutaen på bankjournalene, og slår på valutaene som ikke er på |
+   | 6 | Oppretter bankjournalene som mangler, setter kontonummeret og valutaen på bankjournalene, og slår på valutaer Norges Bank ikke noterer |
    | 9 | Oppretter migreringsjournalene MIGK og MIGL |
-   | 13 | Setter låsedatoene når avstemmingen er godkjent |
 
    Resten gjør kunden selv: Flytt regnskapsåret (steg 3), MVA-kodene (5),
-   kundene og leverandørene (7), leverandørenes bankkontoer med
-   godkjenningen for utbetaling (8), åpningsbalansen (10) og de åpne
-   fakturaene (11).
+   valutaene Norges Bank noterer (før steg 6, på siden Regnskap → Bokføring →
+   Valutakurser), kundene og leverandørene (7), leverandørenes bankkontoer
+   med godkjenningen for utbetaling (8), åpningsbalansen (10), de åpne
+   fakturaene (11) og låsingen av perioden (13).
 
    For en Roret-kunde tar du steg 4, 6 og 9 rett etter steg 3, og får
-   tabellene godkjent. Så lager du én e-post til Roret med alt, også
-   låsedatoene. Vis den, og la brukeren sende den. Steg 5, 7 og 8 kan gjøres
-   mens Roret gjør sin del. Steg 10 venter til Roret har svart, og du leser
-   kontoene og journalene tilbake før du går videre (steg 4, 6 og 9 i
-   [metode.md](metode.md)). Når avstemmingen i steg 12 er godkjent, svarer
-   brukeren i den samme tråden, og Roret låser perioden.
+   tabellene godkjent. Så lager du én e-post til Roret med alt. Vis den, og
+   la brukeren sende den. Steg 5, 7 og 8 kan gjøres mens Roret gjør sin del.
+   Steg 10 venter til Roret har svart, og du leser kontoene og journalene
+   tilbake før du går videre (steg 4, 6 og 9 i [metode.md](metode.md)).
 
    ```
    Til: support@roret.no
@@ -96,12 +95,11 @@ abonnementene fra HubSpot, og ikke regnskapet, følg
    1. Nye kontoer (steg 4): <tabellen med nummer, navn, type og avstemmbar>.
       1599 er overgangskontoen og skal ikke ha MVA.
    2. Bankjournaler (steg 6): <tabellen med navn, kode, kontonummer og
-      valuta>. Valutaer som skal slås på: <valutaene, eller «ingen»>.
+      valuta>. Valutaer Norges Bank ikke noterer, som skal slås på:
+      <valutaene, eller «ingen»>.
    3. Migreringsjournaler (steg 9): «Migrering kunder» (type Salg, kode MIGK)
       og «Migrering leverandører» (type Innkjøp, kode MIGL), begge med egen
       nummerserie for kreditnotaer.
-   4. Låsedatoene (steg 13): <D-1> for alle og for MVA. Sett dem først når
-      vi svarer i denne tråden at avstemmingen er godkjent.
 
    Hilsen <navn>
    ```
@@ -284,8 +282,10 @@ e-posten i steg 1, punkt 7. Stoppunktene:
     importerer den i Odoo, du kontrollerer utkastene før bokføring.
 12. **Avstemmingsrapporten** (kontrollene i metode.md). ⛔ Alle grønne, ellers
     forklar og rett. Brukeren, og helst regnskapsføreren, godkjenner.
-13. **Lås perioden** før byttedatoen. ⛔ Godkjenning. Brukeren setter
-    låsedatoene i Odoo, du leser dem tilbake.
+13. **Lås perioden** før byttedatoen. ⛔ Godkjenning. Brukeren låser selv
+    under Regnskap → Bokføring → Lås periode, du leser datoene tilbake.
+    Datoen kan ikke flyttes tilbake av kunden, så den settes først når
+    avstemmingen er godkjent.
 
 ## Steg 14: Arkiver historikken
 
