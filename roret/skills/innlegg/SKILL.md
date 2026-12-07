@@ -67,6 +67,14 @@ punkt i sjekklisten ærlig, og svar med `kontroller_scene`. Består den ikke,
 lag den på nytt med `erstatter`. Bare en kontrollert scene kan brukes som
 `vedlegg_id` i `lag_bilder`, i samme format og med malen `fullbilde`.
 
+Skal bildet ikke ha noe produkt (en person ved et møtebord, et rom), og
+kunden mangler et eget bilde, bruk `lag_scene_uten_produkt` med formatet og
+en beskrivelse av hele bildet. Da sendes bare beskrivelsen til OpenAI. Aldri
+bedriftens egne ansatte eller navngitte personer: personene er oppdiktede, og
+et bilde av en ansatt må være et ekte bilde. Be ikke om tekst på skjermer
+eller papirer. Vær streng i kontrollen: tell fingrene, følg blikket, og se
+etter tekst bildemodellen har diktet opp. Svar med `kontroller_scene` som over.
+
 ## Steg 4: Legg dem i kalenderen
 
 Etter ja, for hvert innlegg:
