@@ -109,13 +109,25 @@ Handlinger → Hent skattekort fra Skatteetaten).
 ## Steg 4: Fravær og ferie i måneden
 
 ```
-odoo_search_read("hr.leave", [["state","in",["confirm","validate1","validate"]],["request_date_from","<=","<siste dag>"],["request_date_to",">=","<første dag>"],["company_id","=",<id>]], ["employee_id","holiday_status_id","request_date_from","request_date_to","number_of_days","state"])
+odoo_search_read("roret.kjor.lonn.fravaer", [["state","in",["confirm","validate1","validate"]],["request_date_from","<=","<siste dag>"],["request_date_to",">=","<første dag>"],["company_id","=",<id>]], ["employee_id","holiday_status_id","request_date_from","request_date_to","number_of_days","state"])
 ```
 
-Lista viser bare fraværet brukeren selv får se i Roret. Uten rollen for
-fravær er det brukerens eget og det hen skal godkjenne, så en tom liste betyr
-ikke at ingen har fravær. Si det, og be brukeren kontrollere mot **Fravær** i
-Roret, eller mot «Dette er nytt siden forrige lønn» på siden Kjør lønn.
+Lista er fraværet til alle ansatte i selskapet, for den som kjører lønn
+(«Kjører lønn» på siden Brukere og tilgang, eller administratoren med Lønn).
+En tom liste betyr at ingen har fravær i måneden. Den har bare det lønnen
+trenger: hvem, type, datoer, dager og status. Grunnen den ansatte har
+oppgitt, og vedlegg som en sykmelding, er ikke med og skal ikke
+etterspørres.
+
+Gir kallet tilgangsfeil, har brukeren ikke lønnsrollen. Si det, og ikke gi
+noe tall for fraværet.
+
+Finnes ikke modellen (Roret for Odoo, eller en Roret-tenant som ikke er
+oppdatert ennå), kjør det samme søket mot `hr.leave`, med samme filter og
+felt. Den lista viser bare fraværet brukeren selv får se i Roret. Uten
+rollen for fravær er det brukerens eget og det hen skal godkjenne, så en tom
+liste betyr ikke at ingen har fravær. Si det, og be brukeren kontrollere mot
+**Fravær**, eller mot «Dette er nytt siden forrige lønn» på siden Kjør lønn.
 
 Fravær som ikke er godkjent (`confirm`, `validate1`) bør godkjennes før
 kjøringen. Sykefravær ut over arbeidsgiverperioden kan gi refusjon fra NAV.
