@@ -72,6 +72,12 @@ Spør hvilke forslag som skal gjennomføres. For hvert ja:
   `egne_felt` fra `hent_salgsmuligheter`:
   `oppdater_egne_felt(model="crm.lead", res_id=<id>, verdier={"<felt eller visningsnavn>": ...})`.
   Valgene står i `egne_felt` og i `hent_egne_felt()`.
+- Parkere en salgsmulighet som er kvalifisert, men der kunden ikke er klar
+  før en senere dato (Roret Cloud): stadiet blir stående, den er ute av
+  pipelinen og prognosen, og eieren får en aktivitet på datoen:
+  `oppdater_salgsmulighet(lead_id=<id>, parkert_til="YYYY-MM-DD", parkert_aarsak="...")`.
+  `hent_salgsmuligheter` skjuler de parkerte som pipelinen; `parkert="bare"`
+  viser dem, og `ta_tilbake=True` henter en tilbake før datoen.
 - Grundigere oppfølging av én sak: bruk `folg-opp`.
 
 Endre aldri sannsynlighet, beløp eller steg uten at brukeren har sagt ja til
