@@ -68,6 +68,10 @@ Spør hvilke forslag som skal gjennomføres. For hvert ja:
   `planlegg_aktivitet(model="crm.lead", res_id=<id>, activity_type_id=..., summary=..., date_deadline=..., user_id=<selger>)`.
 - Justere salgsmuligheten:
   `oppdater_salgsmulighet(lead_id=<id>, probability=..., expected_closing=..., stage_id=...)`.
+- Fylle kundens egne felt (for eksempel ICP eller MEDDIC), som står i
+  `egne_felt` fra `hent_salgsmuligheter`:
+  `oppdater_egne_felt(model="crm.lead", res_id=<id>, verdier={"<felt eller visningsnavn>": ...})`.
+  Valgene står i `egne_felt` og i `hent_egne_felt()`.
 - Grundigere oppfølging av én sak: bruk `folg-opp`.
 
 Endre aldri sannsynlighet, beløp eller steg uten at brukeren har sagt ja til
