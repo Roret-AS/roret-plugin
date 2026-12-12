@@ -30,6 +30,13 @@ på to måter, før du purrer:
 Finner du en innbetaling som kan høre til kravet, avstem først med
 `avstem-bank`. Å purre en kunde som har betalt er det verste som kan skje.
 
+Les også `oppfolging` på hver faktura. Hent en enkelt faktura på nytt med
+`invoice_id` hvis listen ble avkortet. Avklar treff på fakturanummeret i
+åpne kundesaker, aktiviteter og korrespondanse før du foreslår en purring.
+Sendt til et aksesspunkt betyr ikke at kunden har godtatt fakturaen.
+Ved avvisning, innsigelse eller mangelfull kontroll må dette avklares først.
+Skill kladder og ignorerte purrelinjer fra sendte påminnelser.
+
 ## Steg 2: Hvilket trinn står kravene på
 
 Roret har et norsk purreløp (modulen `l10n_no_account_followup` oppå
