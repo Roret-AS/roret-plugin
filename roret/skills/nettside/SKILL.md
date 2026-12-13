@@ -25,7 +25,8 @@ har egen tekst.
 
 `hent_nettsideseksjoner` gir seksjonene sidene bygges av, og kundens tema:
 fargene, skriften og logoen fra selskapets merkevare i Odoo, med kontrasten regnet
-ut. Seksjonene er `topp`, `tekst_bilde`, `kort`, `priser`, `sporsmal`, `skjema` og
+ut. Seksjonene er `topp`, `arbeidssituasjon`, `demonstrasjon`,
+`tekst_bilde`, `kort`, `priser`, `sporsmal`, `skjema` og
 `referanser`. Hver har `bruk` (når den passer), `variasjon` (hva som kan gjentas
 eller tas bort), `felt` (hva hver `[[plassholder]]` skal ha) og `html`.
 `tema.kilde` sier for `primaer`, `sekundaer` og `skrift` om verdien kom fra
@@ -55,11 +56,16 @@ lagre_nettstedkode(website_id=<id>, felt="head", innhold=<det som sto der + tema
 ```
 
 **Ny side:** sett den sammen av seksjonene, i den rekkefølgen leseren trenger dem:
-`topp` først (den har sidens eneste `<h1>`), og et `skjema` eller en tydelig knapp
+`topp` eller `arbeidssituasjon` først (sidens eneste `<h1>`), og et `skjema` eller en tydelig knapp
 til slutt. Bytt hver `[[plassholder]]` med tekst, og skriv `&amp;` for `&`. Ingen
 `[[ ]]` skal stå igjen. Hvert bilde har alt-tekst som sier hva det viser. Ikke
 legg farger, skrifter eller `style` i seksjonene: fargene kommer fra temaet.
 Priser hentes fra Odoo, aldri fra hukommelsen.
+
+Bruk `arbeidssituasjon` med en knapp til `#demonstrasjon` når du viser en
+oppgave. Bruk `demonstrasjon` én gang med tre skjermbilder. Merk eksempeldata
+og KI-illustrasjoner tydelig. Les `kvalitetsfunn` fra en prøvekjøring med
+hele innholdet. Kontroller også lenkemål, kontrast og tastatur i utkastet.
 
 Fri HTML bare når ingen seksjon passer. Bruk da `<section class="rt">` med
 `container`, `row` og `col-12 col-lg-*`, og klassene `rt-knapp`, `rt-ingress` og
@@ -87,6 +93,14 @@ siden. Bruk bare bilder kunden har rett til å bruke.
 ```
 last_opp_nettsidebilde(website_id=<id>, navn="brann.webp", url="https://…/brann.webp")
 last_opp_nettsidebilde(website_id=<id>, navn="ikon.png", innhold_base64=<base64>)
+```
+
+Når Markedsbilder er installert, kan du velge en godkjent fil og bruke
+webkopien i et privat utkast. Angi bare én adresse i hvert `srcset`.
+
+```
+hent_markedsbilder(kanal="nett")
+last_opp_nettsidebilde(website_id=<id>, navn="motiv.webp", bibliotek_id=<id>)
 ```
 
 **Skjemaer:** bruk seksjonen `skjema`. Den sender til CRM med Odoos eget skjema og
