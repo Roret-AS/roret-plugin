@@ -61,9 +61,10 @@ Les `res.company` på nytt og bekreft at adressen og logoen er der.
 
 **Hvem:** brukeren, i Roret. Claude kontrollerer etterpå.
 
-Uten dette står det ikke noe kontonummer på fakturaen, og Roret sier ikke fra
-når den sendes. Be brukeren lese kontonummeret fra nettbanken, ikke fra en
-e-post. Claude skriver aldri inn et kontonummer.
+Uten dette står det ikke noe kontonummer på fakturaen. I Roret står det da et
+varsel øverst på fakturaen og i «Send». I Roret for Odoo sier ingenting fra.
+Be brukeren lese kontonummeret fra nettbanken, ikke fra en e-post. Claude
+skriver aldri inn et kontonummer.
 
 1. **Legg inn kontoen:** Kontakter → selskapet → fanen **Fakturering** →
    **Bankkontoer**. Skriv kontonummeret og lagre.
