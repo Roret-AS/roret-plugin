@@ -30,6 +30,17 @@ lonnskjoring_status(period_month="YYYY-MM", company_id=<id>)
 Er kjøringen laget, beregnet, bekreftet eller betalt? Sammenlign med forrige
 måned (`lonnskjoring_status` for måneden før): antall lønnsslipper og netto.
 
+Svaret har `pensjon` når Rorets pensjonsavstemming er installert: OTP på
+lønnsslippene mot innskuddet pensjonsleverandøren fakturerer, de tolv
+månedene før. Står det noe i `mangler_innskudd`, har leverandøren ikke
+innskudd for den ansatte i en måned der slippen har OTP. Det er penger den
+ansatte går glipp av i pensjonen. Ta det med i sjekklista, og si at brukeren
+bør spørre leverandøren om a-meldingen for måneden ble lest, og om
+innskuddet kan etterberegnes. `aarsavvik` er et vedvarende avvik i året, og
+der bør satsen og lønnen hos leverandøren kontrolleres. Lista er
+**Lønn → Pensjonsavstemming**. Er `pensjon` null, er ikke brukeren
+lønnsansvarlig. Pek da på **Lønn → Kjør lønn**, som viser det samme.
+
 ## Steg 3: Ansatte
 
 ```
@@ -161,6 +172,8 @@ annenhver måned. Bruk dem i sjekklista.
 - Fravær til godkjenning: 2 søknader
 - Utlegg til refusjon: 3 godkjente (4 120 kr), 1 venter på godkjenning
 - A-melding: frist 5. november (bekreftet)
+- Pensjon: leverandøren mangler innskudd for juni for Ola Hansen
+  (2 500 kr OTP på slippen). Spør leverandøren om etterberegning.
 ```
 
 Avslutt med hva som må gjøres før kjøringen, og hvem som gjør det.
