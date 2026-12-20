@@ -127,6 +127,9 @@ Dette må du ha før du går videre:
   byttedatoen, som Excel eller CSV: fakturanummer, KID, fakturadato, forfall,
   restbeløp og valuta. For poster i valuta trengs restbeløpet både i valuta
   og i kroner. SAF-T kan ikke erstatte denne lista.
+- **Betalingskøen i det gamle systemet:** de utgående betalingene som venter,
+  med KID eller melding per leverandørfaktura. KID-en til leverandøren står
+  ofte bare der, ikke i SAF-T og ikke i reskontrolisten (steg 11).
 - **Kontoutskrift per `<D-1>` for hver bankkonto i valuta**, med saldoen i
   kontoens valuta. SAF-T har bare saldoen i kroner.
 - **Saldobalanse** per samme dato (PDF eller Excel).
@@ -280,6 +283,9 @@ e-posten i steg 1, punkt 7. Stoppunktene:
 11. **Åpne fakturaer** med original KID og forfall, uten MVA. Summen per
     partner skal stemme med SAF-T. ⛔ Godkjenning av lista. Brukeren
     importerer den i Odoo, du kontrollerer utkastene før bokføring.
+    ⛔ Ingen åpen leverandørfaktura betales fra Roret før KID-en er hentet
+    fra betalingskøen i det gamle systemet og kontrollert (metode.md, steg
+    11). Et fakturanummer er aldri en KID, selv når kontrollsifferet stemmer.
 12. **Avstemmingsrapporten** (kontrollene i metode.md). ⛔ Alle grønne, ellers
     forklar og rett. Brukeren, og helst regnskapsføreren, godkjenner.
 13. **Lås perioden** før byttedatoen. ⛔ Godkjenning. Brukeren låser selv

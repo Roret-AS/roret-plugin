@@ -249,10 +249,44 @@ For en post i valuta tar du også med kursen (`invoice_currency_rate`), regnet
 som restbeløpet i valuta delt på restbeløpet i kroner fra reskontrolisten,
 med minst åtte desimaler: 1 850,00 USD som står med 19 610,00 kr, gir
 0,09433962. Uten den regner Roret kronene med sin egen kurs for fakturadatoen,
-og da stemmer ikke posten med kildens reskontro. Har fakturaen ingen KID, som
-de fleste til kunder i utlandet, settes `payment_reference` til det
+og da stemmer ikke posten med kildens reskontro. Har en kundefaktura ingen KID,
+som de fleste til kunder i utlandet, settes `payment_reference` til det
 opprinnelige fakturanummeret, så en innbetaling merket med det finner
-fakturaen.
+fakturaen. Har en leverandørfaktura ingen KID, settes `payment_reference` til
+«Faktura <nr>» (kreditnota: «Kreditnota <nr>»), aldri fakturanummeret alene.
+Flytt regnskapsåret gjør det samme med de åpne postene den lager.
+
+### KID på åpne leverandørfakturaer
+
+SAF-T har bare KID-en kilden har lagt i `CID`, og reskontrolisten har ofte
+ikke leverandørens KID. Et fakturanummer kan se ut som en KID: rundt hvert
+femte tall har et kontrollsiffer som stemmer med MOD10 eller MOD11. Et
+fakturanummer som 000040699775 er en gyldig MOD11, mens KID-en i det gamle
+systemet var 406997759. Betalt med fakturanummeret som KID finner ikke
+leverandøren betalingen.
+
+Før noen åpen leverandørfaktura betales fra Roret:
+
+1. Hent betalingskøen fra det gamle systemet: de utgående betalingene som
+   venter, med mottaker, beløp, forfall og KID eller melding.
+2. Sammenlign med de åpne leverandørfakturaene i Roret:
+
+   ```
+   odoo_search_read("account.move", [["move_type", "in", ["in_invoice", "in_refund"]], ["journal_id", "=", <MIGL>], ["state", "=", "posted"], ["payment_state", "in", ["not_paid", "partial"]], ["company_id", "=", <C>]], ["name", "partner_id", "ref", "payment_reference", "roret_er_kid", "amount_residual", "invoice_date_due"], limit=500)
+   ```
+
+3. Vis en tabell per faktura: fakturanummer, betalingsreferansen i Roret og
+   KID-en eller meldingen i betalingskøen. ⛔ Brukeren godkjenner tabellen.
+4. Der betalingskøen har en KID som Roret mangler, skriver brukeren den inn i
+   «Betalingsreferanse» på fakturaen i Roret. Da står brukeren som kilde, og
+   Roret sender den som KID. Har betalingskøen en melding, beholdes
+   «Faktura <nr>».
+5. Ligger betalingen alt i banken fra det gamle systemet, merkes fakturaen
+   «Betales fra annet system» i stedet, så den ikke betales to ganger.
+
+`roret_er_kid` er sann bare for en KID med kjent kilde (EHF, skrevet inn av
+en bruker, eller fra det gamle systemet), aldri ut fra kontrollsifferet
+alene.
 
 Hvorfor feltene betyr noe:
 
