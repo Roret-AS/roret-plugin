@@ -233,6 +233,9 @@ mot dokumentet:
   aktiveres eller kostnadsføres direkte, avgjøres av en terskel i
   skatteloven som endres. Slå opp grensen med `lov_oppslag` før du velger
   konto, også når du mener å vite den, og oppgi paragrafen.
+  Før aldri et kjøp på en avskrivningskonto (60xx). Har bilaget et forslag
+  om å aktivere, kan det ikke bokføres før brukeren har valgt «Aktiver» eller
+  «Kostnadsfør» på bilaget i Roret for web. Valget er brukerens.
 - KID eller betalingsreferanse er med, ellers blir betalingen vanskelig.
 - Fakturaen er ikke registrert fra før. Står det noe i `mulige_dubletter`,
   vis det og spør før du bokfører.
