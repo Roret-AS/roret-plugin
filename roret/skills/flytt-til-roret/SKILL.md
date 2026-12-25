@@ -162,7 +162,7 @@ odoo_search_read("roret.migrering.kjoring", [], ["id"], limit=1, company_id=<C>)
 - **Tilgangsfeil:** brukeren mangler rollen Regnskap. I Roret gir Roret den
   (support@roret.no). I Roret for Odoo gjør administratoren det.
 
-1. Brukeren åpner Regnskap → Bokføring → Flytt regnskapsåret, lager en ny
+1. Brukeren åpner Økonomi → tannhjulet → Flytt regnskapsåret, lager en ny
    kjøring, laster opp SAF-T-fila slik det gamle systemet lagde den (XML
    eller ZIP) og trykker «Les fila».
 2. Under «Valg» settes «Ta med bilag til og med» til dagen før byttedatoen,
