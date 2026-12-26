@@ -22,8 +22,9 @@ være borte.
   men må ikke vente til siste dag.
 - Tripletex anbefaler å gjøre ferdig årsoppgjøret for siste år i Tripletex før
   kundeforholdet avsluttes.
-- Lås grunnlaget: tøm bilagsmottaket (ubokførte bilag er ikke med i SAF-T),
-  avstem bank, lever siste MVA-termin og kjør siste lønn i Tripletex.
+- Før den siste importen: tøm bilagsmottaket (ubokførte bilag er ikke med i
+  SAF-T) og avstem bank. Lever MVA fra Tripletex bare for terminene som er
+  avtalt i steg 1 i skillen, og kjør siste lønn i Tripletex.
 
 ## Eksportpakken
 

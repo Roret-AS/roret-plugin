@@ -128,13 +128,15 @@ Se [Flytte fra et annet system](#flytte-fra-et-annet-system) under.
 Si **«jeg vil flytte fra Tripletex»** (eller Fiken, PowerOffice, Uni Micro).
 Claude går gjennom flyttingen med deg:
 
-1. **Velg byttedato.** Best er starten av et regnskapsår. Ellers starten av
-   en MVA-termin, så ingen termin deles mellom to systemer.
+1. **Velg byttedato.** Den kan være fram i tid, midt i året eller bakover i
+   tid når du vil rydde i Roret. Starten av et år eller en MVA-termin er
+   enklest, men ikke et krav.
 2. **Last ned fra det gamle systemet.** Claude forteller nøyaktig hva du skal
    hente og hvor: SAF-T-fila, saldobalansen, åpne poster for kunder og
-   leverandører, kunde- og leverandørlistene og vedleggene.
-3. **Overfør til Roret.** Kontoplan, kunder og leverandører, åpningsbalanse
-   og åpne fakturaer, så de kan avstemmes mot banken etterpå.
+   leverandører og vedleggene.
+3. **Prøvekjør og importer.** Bilagene fram til byttedatoen kommer inn i
+   Roret, med kontoplan, kunder, leverandører og åpne fakturaer. Du ser en
+   prøvekjøring først, og trykker «Importer nå» selv.
 4. **Kontroller.** Saldobalansen skal stemme på øre, og summen av åpne poster
    skal stemme per kunde og leverandør.
 5. **Arkiver historikken.** SAF-T-fila og rapportene fra det gamle systemet

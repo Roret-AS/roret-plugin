@@ -16,8 +16,9 @@ være borte.
   oppsigelse.** Regn med at alt må lastes ned først.
 - Tilgangen sperres fire uker etter forfall på en ubetalt Fiken-faktura. La
   ikke abonnementet gå ut før arkivet er hentet.
-- Lås grunnlaget: bokfør alt til byttedatoen, avstem alle bankkontoer, lever
-  MVA-meldingen for terminen, og kjør siste lønn og a-melding fra Fiken.
+- Før den siste importen: bokfør alt til byttedatoen og avstem alle
+  bankkontoer. Lever MVA-meldingen fra Fiken bare for terminene som er avtalt
+  i steg 1 i skillen, og kjør siste lønn og a-melding fra Fiken.
 - Lever fjorårets skattemelding og årsregnskap fra Fiken, eller bestem at det
   gjøres i Roret.
 
@@ -61,7 +62,7 @@ være borte.
   Rorets kontoplan går på kontonummer (NS 4102-serien).
 - **MVA-kodene** er nesten de samme som Skatteetatens standardkoder.
 - **Saldobalansen går ikke i null** hvis fjorårets resultat ikke er disponert.
-  Disponer i Fiken før eksporten, eller før det inn i åpningsbalansen.
+  Disponer i Fiken før eksporten, eller avklar det med regnskapsføreren.
 - **Telefonnumre** tas fra Excel-arket, ikke fra noe annet sted.
 
 ## Før du sier opp
@@ -70,8 +71,8 @@ være borte.
       og hver fil åpner.
 - [ ] SAF-T er lastet ned per år, eller Fiken har svart skriftlig på hvordan.
 - [ ] Vedlegg og fakturaer er lastet ned, inkludert innboksen og EHF-filer.
-- [ ] Saldobalansen per byttedato er lagt inn i Roret og stemmer.
-- [ ] Siste MVA-termin fra Fiken er levert, og kvitteringen er lagret.
+- [ ] Saldobalansen per byttedato stemmer med Roret, og er arkivert.
+- [ ] Siste avtalte MVA-termin fra Fiken er levert, og kvitteringen er lagret.
 - [ ] Siste a-melding fra Fiken er levert. Ingen måned sendes fra begge.
 - [ ] Feriepengegrunnlag og hittil-i-år-tall er lagret.
 - [ ] Faste fakturaer, automatisk purring og inkasso i Fiken er slått av.

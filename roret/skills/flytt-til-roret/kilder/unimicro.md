@@ -66,8 +66,9 @@ lisensen, må byrået gjøre eksporten og avslutningen.
 
 ## Særtrekk ved Uni Micro
 
-- Uni Micros egen SAF-T-import tar ikke med MVA-kodene. Det sier noe om hvor
-  lite formatet bærer av MVA. Bytt etter en levert termin.
+- Se nøye på MVA per termin i avstemmingsrapporten etter importen, og
+  sammenlign med meldingene som er levert fra Uni Micro. Et bytte ved starten av en termin gir minst å kontrollere, men er
+  ikke et krav.
 - Lønn: arbeidsforholds-ID må videreføres likt, ellers får a-meldingen avvik.
   Åpne permisjoner legges inn manuelt.
 

@@ -23,8 +23,9 @@ være borte.
 
 - Lesetilgangen varer 12 måneder etter oppsigelsen, deretter slettes klienten.
   Eksporter i god tid.
-- Lås grunnlaget: bokfør alt til byttedatoen, avstem banken, lever siste
-  MVA-termin og a-melding fra Go, og sett låsedato.
+- Før den siste importen: bokfør alt til byttedatoen, avstem banken og sett
+  låsedato. Lever MVA fra Go bare for terminene som er avtalt i steg 1 i
+  skillen, og siste a-melding.
 - SAF-T-eksporten krever at kontaktperson er fylt inn i Firmainnstillinger, og
   at kontoene er koblet til standardkonto eller næringsspesifikasjon.
 
