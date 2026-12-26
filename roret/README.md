@@ -11,6 +11,47 @@ Claude er satt opp til å vise deg hva som skal skje og vente på ja før noe
 bokføres, sendes eller slettes. Den tekniske grensen er rettighetene brukeren
 din har i Odoo: Claude kan aldri gjøre mer enn du selv har lov til.
 
+## Hva verktøyene kan sende, publisere, slette, betale og endre
+
+Koblingen til `https://mcp.roret.no/mcp` følger med i pluginen. Verktøyene der
+leser og endrer bedriftens egne data i Roret. De kan:
+
+- **Sende:** e-post og SMS til kunder og andre kontakter, nyhetsbrev,
+  salgssekvenser og kalenderinvitasjoner. Når en ordre bekreftes, kan Roret
+  sende e-post til kunden og ordren til lageret.
+- **Publisere:** lage, endre og publisere sider og menyer på bedriftens
+  nettsted. Innlegg i sosiale medier, svar på anmeldelser og
+  stillingsannonser blir bare utkast.
+- **Slette:** fakturautkast, leads, timeføringer, menypunkter på nettstedet
+  og andre poster i Roret. En bokført faktura kan ikke slettes.
+- **Bokføre og bestille:** bokføre bilag, avstemme bank, registrere
+  betalinger, og bekrefte ordrer og innkjøp.
+- **Betale:** ingen verktøy flytter penger i banken. De kan registrere at en
+  faktura er betalt, og legge en faktura i «Til betaling». Selve betalingen
+  godkjenner du i Roret og i banken. De kan også foreslå en ny bankkonto på en
+  leverandør, og starte eller endre annonser hos Google, Meta og LinkedIn, som
+  bruker av annonsebudsjettet ditt.
+- **Endre tilgang:** foreslå nye brukere, og hvilke rettigheter en bruker har.
+- **Endre personalopplysninger:** opprette og endre ansatte, føre timer, og
+  registrere og godkjenne fravær.
+
+**Dette skjer aldri uten at et menneske godkjenner det i Roret:** bokføring,
+registrering av betalinger, e-post og SMS Claude skriver til noen utenfor bedriften,
+nyhetsbrev, sletting av fakturautkast, leads og timer, sletting av andre poster
+med det generelle sletteverktøyet, endring av bankkontoer og tilgang, nye og
+endrede ansatte, og annonser. Du ser hva som skal skje, og trykker selv. Har
+ikke bedriften godkjenning i Roret, stoppes handlingen.
+
+**Bankavstemming, og å bekrefte ordrer og innkjøp,** godkjennes også i Roret
+med standardoppsettet. Bedriften kan selv velge at det går uten. Da kan en
+ordrebekreftelse gå på e-post til kunden uten et eget klikk.
+
+**Andre endringer** kan gjøres uten godkjenning i Roret. Det gjelder for
+eksempel utkast, notater, oppgaver, egne timer, og vanlig innhold og menyer på
+nettstedet. Menypunkter, omdirigeringer og linjer på et tilbud kan også
+slettes uten. Claude er satt opp til å vise deg endringen og spørre først. Det
+meste av dette kan angres i Roret.
+
 ## Dette trenger du
 
 - Et Claude-abonnement som støtter plugins (Pro, Max, Team eller
