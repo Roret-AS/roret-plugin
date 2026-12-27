@@ -58,22 +58,10 @@ som `bilder` (med lisens) og en mal eller egen HTML. Bilder som består
 regelsjekken, får `vedlegg_ider` i svaret; bruk dem som `bilde_ids` under.
 Står det et funn med nivå «feil», er ingenting lagret: rett det og prøv igjen.
 
-Skal produktet stå i et rom (en gang, en hylle, en hånd), og kunden har
-scenene slått på, lag bakgrunnen med `lag_scene` først: velg et produktbilde
-fra `hent_produktbilder` med gjennomsiktig bakgrunn, formatet bildet skal
-brukes i, flaten og en kort beskrivelse av rommet. Si fra til brukeren at
-produktbildet og beskrivelsen sendes til OpenAI. Se på scenen, vurder hvert
-punkt i sjekklisten ærlig, og svar med `kontroller_scene`. Består den ikke,
-lag den på nytt med `erstatter`. Bare en kontrollert scene kan brukes som
-`vedlegg_id` i `lag_bilder`, i samme format og med malen `fullbilde`.
-
-Skal bildet ikke ha noe produkt (en person ved et møtebord, et rom), og
-kunden mangler et eget bilde, bruk `lag_scene_uten_produkt` med formatet og
-en beskrivelse av hele bildet. Da sendes bare beskrivelsen til OpenAI. Aldri
-bedriftens egne ansatte eller navngitte personer: personene er oppdiktede, og
-et bilde av en ansatt må være et ekte bilde. Be ikke om tekst på skjermer
-eller papirer. Vær streng i kontrollen: tell fingrene, følg blikket, og se
-etter tekst bildemodellen har diktet opp. Svar med `kontroller_scene` som over.
+Roret-verktøyene her lager ikke bilder med en bildemodell. `lag_bilder` setter
+sammen bilder kunden har. Mangler kunden et bilde av motivet, spør om et ekte
+bilde, for eksempel fra et oppdrag, eller foreslå et innlegg som klarer seg
+med produktbildet, tekst og logo.
 
 ## Steg 4: Legg dem i kalenderen
 
