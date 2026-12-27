@@ -1,6 +1,6 @@
 ---
 name: maal-og-strategi
-description: Viser selskapets strategi, budsjett og mål fra Roret Styring, hjelper en ansatt eller leder å prioritere mot egne mål, og rapporterer manuelle målinger etter godkjenning. Bruk denne når brukeren spør om strategien, hvordan det går mot budsjett eller mål, hva hen bør prioritere, hvilke mål teamet har, eller vil rapportere fremdrift på et mål. Bruk den også før du foreslår noe som koster tid eller penger, så forslaget følger selskapets valg.
+description: Viser selskapets strategi, budsjett og mål fra Roret Styring, hjelper en ansatt eller leder å prioritere mot egne mål, lager budsjettutkast og rapporterer manuelle målinger etter godkjenning. Bruk denne når brukeren spør om strategien, vil lage et budsjett, hvordan det går mot budsjett eller mål, hva hen bør prioritere, hvilke mål teamet har, eller vil rapportere fremdrift på et mål. Bruk den også før du foreslår noe som koster tid eller penger, så forslaget følger selskapets valg.
 ---
 
 # Mål og strategi
@@ -30,6 +30,31 @@ Svaret har:
 Vis kort: valgene, mål som er i fare eller bak, antakelser med svakt
 signal, og største budsjettavvik. Antakelser som brytes, er det tidligste
 varselet om at kursen bør endres. Løft dem.
+
+## Lage et budsjettutkast
+
+Krever Styring. Assistent lager utkastet, brukeren godkjenner lagringen i
+Roret, og bare et menneske kan vedta budsjettet.
+
+1. Hent grunnlaget: `resultatsammendrag` for i år og i fjor, og det brukeren
+   vet om neste år (nye avtaler, ansettelser, priser).
+2. Se om det alt finnes et utkast for året:
+   `odoo_search_read` på `governance.budget` med `year`.
+3. Vis summen per gruppe, resultatet for året og hva tallene bygger på. Si hva
+   som er antatt.
+4. Etter ja:
+
+```
+lagre_budsjettutkast(aar=<år>, company_id=<id>,
+    linjer=[{"gruppe": "driftsinntekter", "maaneder": [<tolv beløp>]}, ...],
+    forutsetninger=<hva tallene bygger på>)
+```
+
+Gruppene er `driftsinntekter`, `varekostnad`, `lonnskostnad`,
+`andre_driftskostnader`, `avskrivninger`, `finansinntekter`,
+`finanskostnader` og `skattekostnad`. Beløpene er positive tall, også for
+kostnader. Med `budsjett_id` endres et utkast, og grupper du ikke tar med, står
+som før. Et vedtatt budsjett kan ikke endres herfra.
 
 ## Egne mål og prioriteringer
 
