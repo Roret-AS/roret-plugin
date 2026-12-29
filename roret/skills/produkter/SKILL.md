@@ -71,7 +71,7 @@ odoo_search_read("product.category", [], ["id", "complete_name"], context={"lang
 
 Uten `uom_id` blir enheten stykk, også for varer som selges per kilo.
 Kategorien bestemmer inntekts- og kostnadskontoen og lagerverdsettingen, og
-kan ikke endres herfra etterpå. Spør når det er uklart, og la Odoos standard
+kan ikke endres herfra etterpå. Spør når det er uklart, og la standarden
 stå når bedriften ikke bruker kategorier.
 
 ## Steg 4: Lag produktene

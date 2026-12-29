@@ -34,7 +34,7 @@ Foreslå ett til fem innlegg: kanal, tidspunkt og tekst.
 - **Facebook:** for forbrukere og nærmiljøet. Kort og konkret.
 - **Instagram:** krever minst ett bilde, og alle bildene må være JPEG.
   Teksten er høyst 2 200 tegn, med høyst 30 emneknagger og 20 omtaler (@).
-  Ellers stopper Odoo innlegget når det sendes til godkjenning.
+  Ellers stopper Roret innlegget når det sendes til godkjenning.
 - Skriv i tonen fra profilen, og bruk aldri ordene i `ord_vi_ikke_bruker`.
 - **Merking** (markedsføringsloven § 8): på selskapets egen side går det fram
   av sammenhengen at innlegget er markedsføring. Et betalt samarbeid med en
@@ -44,7 +44,7 @@ Foreslå ett til fem innlegg: kanal, tidspunkt og tekst.
 
 ## Steg 3: Bildene
 
-Bruk kundens egne bilder. Finn dem i Odoo, for eksempel i
+Bruk kundens egne bilder. Finn dem i Roret, for eksempel i
 dokumentarkivet med `finn_dokumenter(query=<tekst>)`, eller blant
 vedleggene:
 `odoo_search_read("ir.attachment", [["mimetype", "like", "image/"], ["name", "ilike", <tekst>]], ["id", "name"])`.

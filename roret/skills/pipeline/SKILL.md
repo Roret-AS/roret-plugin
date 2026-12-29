@@ -1,6 +1,6 @@
 ---
 name: pipeline
-description: Går gjennom åpne salgsmuligheter i Odoo CRM, finner dem som har stått stille eller mangler neste steg, og foreslår konkrete oppfølginger som planlegges etter godkjenning. Bruk denne når brukeren vil rydde i pipelinen, spør «hvilke deals har stoppet opp», vil ha en salgsgjennomgang for uka, eller lurer på hva selgerne bør prioritere.
+description: Går gjennom åpne salgsmuligheter i CRM i Roret, finner dem som har stått stille eller mangler neste steg, og foreslår konkrete oppfølginger som planlegges etter godkjenning. Bruk denne når brukeren vil rydde i pipelinen, spør «hvilke deals har stoppet opp», vil ha en salgsgjennomgang for uka, eller lurer på hva selgerne bør prioritere.
 ---
 
 # Pipeline-gjennomgang

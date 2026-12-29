@@ -15,7 +15,7 @@ Tre avsnitt gjelder også når bilagene importeres:
 ## Slik jobber du
 
 Hovedboka, kontoplanen, journalene, bankkontoene og låsedatoene er låst for
-Assistent, også som forslag. Det brukeren gjør i Odoo, forbereder du (tabellene
+Assistent, også som forslag. Det brukeren gjør på web, forbereder du (tabellene
 og listene) og kontrollerer etterpå (leser tilbake og avstemmer). Det eneste
 kallet med `odoo_create` som `flytt-til-roret` tillater, er kundene og
 leverandørene i M4. Bokføring går gjennom `bokfor_bilag`, som blir et
@@ -165,7 +165,7 @@ Mapp på kontonummer først. Både kildesystemene og Roret bygger på NS 4102.
   SAF-T (1xxx eiendeler, 2xxx egenkapital og gjeld, 3xxx inntekt, 4xxx–8xxx
   kostnader). Vis tabellen og få ja.
 
-**Nye kontoer og overgangskontoen 1599 opprettes i Odoo inntil videre.**
+**Nye kontoer og overgangskontoen 1599 opprettes på web inntil videre.**
 Kontoplanen er låst for Assistent, også som forslag. Vis den godkjente tabellen (nummer, navn, type, avstemmbar) og be brukeren
 opprette kontoene under Regnskap → Konfigurasjon → Kontoplan, eller importere
 tabellen der. Mangler brukeren rollen: Roret-kunder ber Roret, og i Roret for
@@ -212,7 +212,7 @@ odoo_search_read("account.journal", [["type", "=", "bank"], ["company_id", "=", 
 ```
 
 Mapp hver bankkonto i kilden til en bankjournal. Mangler en, vis navn,
-kode og kontonummer, og be brukeren opprette den i Odoo (Regnskap →
+kode og kontonummer, og be brukeren opprette den på web (Regnskap →
 Konfigurasjon → Journaler, type Bank). Les journalene på nytt etterpå med
 kallet over, og noter kontoen hver fikk (`default_account_id`).
 
@@ -241,7 +241,7 @@ odoo_search_read("res.partner", [["is_company", "=", true]], ["id", "name", "vat
 (utelat felt som ikke finnes, og bruk `offset` hvis det er flere enn 1000).
 Opprett med `odoo_create` og en liste, i bolker på **høyst 50**: så mange
 nye poster kan ett forslag ha. Ta med `l10n_no_bronnoysund_number` når
-feltet finnes, fordi EHF-adressen i Odoo avhenger av det:
+feltet finnes, fordi EHF-adressen i Roret avhenger av det:
 
 ```
 odoo_create("res.partner", [{"name": "Eksempel AS", "is_company": true, "company_registry": "912345678", "l10n_no_bronnoysund_number": "912345678", "vat": "NO912345678MVA", "ref": "15000", "street": "Storgata 1", "zip": "0155", "city": "Oslo", "country_id": <NO>, "email": "post@eksempel.no", "phone": "+47 22 00 00 00", "customer_rank": 1, "supplier_rank": 0}], company_id=<C>)
@@ -249,7 +249,7 @@ odoo_create("res.partner", [{"name": "Eksempel AS", "is_company": true, "company
 
 - **Firmaer og kontakter med org.nr eller MVA-nummer blir forslag.**
   `is_company`, `company_registry` og `vat` krever godkjenning, så kallet
-  oppretter ingenting: det blir et forslag i Roret-appen eller i Odoo, og
+  oppretter ingenting: det blir et forslag i Roret-appen eller på web, og
   svaret er en feil som sier at forslaget venter. Det er ikke en feil i
   kallet. Ikke prøv igjen. Be brukeren godkjenne forslaget, og vent på
   bekreftelsen før neste bolk. Personer uten disse feltene opprettes med en
@@ -262,24 +262,24 @@ odoo_create("res.partner", [{"name": "Eksempel AS", "is_company": true, "company
 
 ## M5: Leverandørenes bankkontoer
 
-**Bankkontoene legges inn i Odoo inntil videre.** Kontoene betalinger går
+**Bankkontoene legges inn på web inntil videre.** Kontoene betalinger går
 til, er låst for Assistent, også som forslag. Vis lista
 (leverandør, `ref` og kontonummer) og be brukeren legge dem inn på kontakten
-(Bankkontoer) eller importere lista i Odoo. Les dem tilbake etterpå:
+(Bankkontoer) eller importere lista på web. Les dem tilbake etterpå:
 
 ```
 odoo_search_read("res.partner.bank", [["partner_id.supplier_rank", ">", 0]], ["partner_id", "acc_number", "allow_out_payment"], limit=1000, company_id=<C>)
 ```
 
 Bankkontoer som er lagt inn eller importert, er ikke godkjent for utbetaling. Vis lista og be
-brukeren godkjenne dem i Odoo (kontakt → bankkontoer). Mangler brukeren
+brukeren godkjenne dem på web (kontakt → bankkontoer). Mangler brukeren
 retten: Roret-kunder ber Roret, og i Roret for Odoo gjør administratoren det.
 Ikke sett godkjenningen selv.
 
 ## M6: Migreringsjournaler
 
 Egne journaler holder Rorets fakturanummerserie ren. Be brukeren opprette
-dem i Odoo (Regnskap → Konfigurasjon → Journaler): «Migrering kunder» (type
+dem på web (Regnskap → Konfigurasjon → Journaler): «Migrering kunder» (type
 Salg, kode MIGK) og «Migrering leverandører» (type Innkjøp, kode MIGL), begge
 med egen nummerserie for kreditnotaer. Les dem tilbake:
 
@@ -295,7 +295,7 @@ Kontroller at journalene ikke har standardkonto med MVA.
 Kunde- og leverandørreskontroen (1500, 2400 og andre kontoer med kunde- eller
 leverandør-id) føres ikke direkte, men mot overgangskontoen 1599. De åpne
 fakturaene i M8 føres så mot 1599, og når alle er inne, står 1599 i null.
-Grunnen: Odoos egen åpningsbalanse har ikke partner, og da kan ingenting
+Grunnen: den innebygde åpningsbalansen har ikke partner, og da kan ingenting
 avstemmes mot bank eller purres.
 
 Ved årsskifte går resultatkontoene ikke med. Differansen blir årets resultat
@@ -322,7 +322,7 @@ beløpet i valuta fra kontoutskriften (M3). Uten beløpet i valuta starter
 kontoen på null i valuta, og bankavstemmingen og kursdifferansene blir feil.
 
 Lag bilaget som tabell (konto, tekst, debet, kredit, beløp i valuta, kilde i
-SAF-T) med summene, og få ja. Brukeren fører det i Odoo som et bilag i journalen for
+SAF-T) med summene, og få ja. Brukeren fører det på web som et bilag i journalen for
 diverse (Regnskap → Regnskap → Bilag, dato `<D-1>`, referanse
 «Åpningsbalanse fra <system>, SAF-T <år>»), og lar det stå som utkast. Les
 utkastet tilbake og sammenlign med tabellen linje for linje:
@@ -345,7 +345,7 @@ ikke, stopp og finn forskjellen sammen med brukeren.
 Hver åpen post blir en faktura i migreringsjournalen, med restbeløpet, ikke
 opprinnelig beløp. Fakturaene er låst for Assistent, og `opprett_faktura`
 mangler forfall, KID og regnskapsdato. Lag derfor lista, og brukeren
-importerer den i Odoo (Regnskap → Kunder → Fakturaer, og Leverandører →
+importerer den på web (Regnskap → Kunder → Fakturaer, og Leverandører →
 Fakturaer, Importer) som utkast. Én rad per åpen post: partner, journal MIGK
 (kunder) eller MIGL (leverandører), type (faktura eller kreditnota),
 originalt fakturanummer (`ref`), fakturadato, forfall (`invoice_date_due`),
@@ -421,7 +421,7 @@ Alle skal ha `amount_tax` 0, forfall og KID eller fakturanummer, og antallet
 og summen per partner skal stemme med lista, i valuta (`amount_total`) og i
 kroner (`amount_total_signed`). Bokfør etter ja: få bilag med
 `bokfor_bilag(move_id=<id>, company_id=<C>)` (hvert blir et forslag), mange
-samlet av brukeren i Odoo (merk utkastene → Bokfør). Les tilstanden tilbake
+samlet av brukeren på web (merk utkastene → Bokfør). Les tilstanden tilbake
 med kallet over og `["state", "=", "posted"]`.
 
 ## M9: Avstemmingsrapporten
@@ -461,7 +461,7 @@ odoo_search_read("res.company", [["id", "=", <C>]], ["fiscalyear_lock_date", "ta
 ## Lønn
 
 Inngående feriepenger og feriepengegrunnlag per ansatt settes av brukeren
-på den ansatte i Odoo (felt som begynner med `l10n_no_inngaende_feriepenger`, se
+på den ansatte på web (felt som begynner med `l10n_no_inngaende_feriepenger`, se
 `odoo_fields_get("hr.employee", ["string"])`). Hittil-i-år-tall for trekk,
 arbeidsgiveravgift og pensjon kan ikke legges inn ennå. Arbeidsforholds-ID-en
 fra det gamle systemet skal videreføres på arbeidsforholdet.
@@ -540,4 +540,4 @@ den nye kjøringen med saldobalansen som er bokført i Roret per `<D-1>`, med
 kallet i K3. Den første kjøringen trengs ikke, og grunnlaget i den er
 uansett slettet etter 30 dager. Differansen per konto føres som ett
 korreksjonsbilag datert `<D-1>`, med samme kontroll som i M7.
-Perioden må låses opp for dette, og det gjør brukeren selv i Odoo.
+Perioden må låses opp for dette, og det gjør brukeren selv på web.

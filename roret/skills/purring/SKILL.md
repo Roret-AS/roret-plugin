@@ -133,7 +133,7 @@ Spør brukeren hva de vil:
 
 **(a) Kjør purreløpet i Roret** (anbefalt når kunden har det). Første gang:
 gå gjennom «Før første kjøring» over. Brukeren gjør
-det selv i Odoo under menyen **Purring** (på engelsk «Credit Control»): lag
+det selv på web under menyen **Purring** (på engelsk «Credit Control»): lag
 en ny kjøring, se gjennom linjene, og send. Gebyr og rente lages da automatisk og riktig, og vaktene
 over gjelder. Du kan vise hva kjøringen kommer til å ta med (steg 2), men
 du starter den ikke.

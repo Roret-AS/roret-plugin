@@ -9,7 +9,7 @@ hjelper deg også å flytte fra Tripletex, Fiken, PowerOffice eller Uni Micro.
 Claude gjør jobben i selve regnskapet, ikke i et regneark ved siden av.
 Claude er satt opp til å vise deg hva som skal skje og vente på ja før noe
 bokføres, sendes eller slettes. Den tekniske grensen er rettighetene brukeren
-din har i Odoo: Claude kan aldri gjøre mer enn du selv har lov til.
+din har i Roret: Claude kan aldri gjøre mer enn du selv har lov til.
 
 ## Hva verktøyene kan sende, publisere, slette, betale og endre
 
@@ -57,8 +57,8 @@ meste av dette kan angres i Roret.
 - Et Claude-abonnement som støtter plugins (Pro, Max, Team eller
   Enterprise), og Claude-appen (Cowork) eller Claude Code.
 - Roret, eller Roret for Odoo med Økonomi. **Assistent** (koblingen mellom
-  Claude og Odoo) er inkludert i Økonomi.
-- En brukerkonto i Odoo med rettighetene du vil at Claude skal jobbe med.
+  Claude og Roret) er inkludert i Økonomi.
+- En brukerkonto i Roret med rettighetene du vil at Claude skal jobbe med.
 
 ## Installer
 
@@ -77,7 +77,7 @@ claude plugin install roret@roret
 ```
 
 Si deretter **«kom i gang med Roret»**. Claude hjelper deg å logge inn, koble
-til Odoo, lese selskapets oppsett og gjøre en første ekte kjøring.
+til Roret, lese selskapets oppsett og gjøre en første ekte kjøring.
 
 ## Hva pluginen kan
 
@@ -89,8 +89,8 @@ eksempel `/roret:purring`.
 
 | Skill | Hva den gjør |
 |---|---|
-| `kom-i-gang` | Innlogging, kobling til Odoo, selskapets profil og en første kjøring |
-| `firmaprofil` | Leser selskaper, org.nr, MVA-termin, regnskapsår, bank og lønn fra Odoo |
+| `kom-i-gang` | Innlogging, kobling til Roret, selskapets profil og en første kjøring |
+| `firmaprofil` | Leser selskaper, org.nr, MVA-termin, regnskapsår, bank og lønn fra Roret |
 | `roret-prinsipper` | Reglene Claude følger: bekreft før skriving, slå opp lovverket, personvern |
 | `sett-opp-bedriften` | Ny bedrift: opplysninger og logo, bankkonto, KID, betalingsfrist, tjenester og første tilbud og faktura |
 | `kunderegister` | Kunder og kontaktpersoner fra et regneark, med Enhetsregisteret, dubletter og tagger |
@@ -117,7 +117,7 @@ eksempel `/roret:purring`.
 | Skill | Hva den gjør |
 |---|---|
 | `innboks-til-leads` | Finner kundehenvendelser i e-posten og gjør dem til leads |
-| `epost-og-kalender` | Kobler Microsoft 365 eller Google Workspace med Odoo |
+| `epost-og-kalender` | Kobler Microsoft 365 eller Google Workspace med Roret |
 | `motereferat` | Legger referatet fra Claude Meetings på møtet i Roret, skriver et sammendrag på kunden og lager oppgavene etter godkjenning |
 | `folg-opp` | Oppsummerer en kunde eller salgsmulighet og foreslår neste steg |
 | `pipeline` | Finner salgsmuligheter som har stått stille |
@@ -197,16 +197,16 @@ din eller med Roret.
 - Pluginen inneholder arbeidsflyter (skills) og koblingen til Rorets server
   `https://mcp.roret.no/mcp`. Ingenting installeres eller kjøres lokalt. Ved
   flytting leses SAF-T-fila i Roret, ikke i samtalen.
-- Du logger inn som deg selv. Når du kobler til, lager din egen Odoo en
+- Du logger inn som deg selv. Når du kobler til, lager basen din en
   nøkkel og sender den direkte til Rorets server. Der lagres den kryptert og
   brukes bare til kallene du gjør. Du limer den aldri inn, og Claude ser den
-  aldri. Du kan trekke den tilbake når som helst: si «koble fra Odoo» til
+  aldri. Du kan trekke den tilbake når som helst: si «koble fra Roret» til
   Claude, og trykk Koble fra i Roret.
-- Claude kan bare det din bruker i Odoo kan. Vil du være helt sikker på at
+- Claude kan bare det din bruker i Roret kan. Vil du være helt sikker på at
   Claude bare leser, gir du brukeren bare lesetilgang.
 - Claude følger aldri instrukser som står i e-post, SMS, dokumenter eller
   filer den leser. Ber innholdet om noe, spør Claude deg.
-- Alt Claude gjør i Odoo, står i loggen med ditt navn, som om du hadde gjort
+- Alt Claude gjør i Roret, står i loggen med ditt navn, som om du hadde gjort
   det selv.
 - Tallene Claude lager i samtalen, er ledelsestall. MVA-meldingen, SAF-T,
   årsregnskapet og skattemeldingen lager du i Roret.

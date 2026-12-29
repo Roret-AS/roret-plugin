@@ -1,12 +1,12 @@
 ---
 name: kundeservice
-description: Går gjennom åpne supportsaker i Odoo, leser historikken, foreslår svar og sender dem til kunden etter godkjenning. Bruk denne når brukeren vil ta unna kundeservice, se hvilke saker som venter, svare en kunde på en sak, finne saker uten ansvarlig, eller få en oversikt over supporttrykket.
+description: Går gjennom åpne supportsaker i Roret, leser historikken, foreslår svar og sender dem til kunden etter godkjenning. Bruk denne når brukeren vil ta unna kundeservice, se hvilke saker som venter, svare en kunde på en sak, finne saker uten ansvarlig, eller få en oversikt over supporttrykket.
 ---
 
 # Kundeservice
 
-Saker hentes fra helpdesk-modulen kunden har (OCA `helpdesk_mgmt` eller
-Odoos `helpdesk`). Verktøyet velger selv. Har kunden ingen av dem, svarer
+Saker hentes fra helpdesk-modulen kunden har (`helpdesk_mgmt` eller
+`helpdesk`). Verktøyet velger selv. Har kunden ingen av dem, svarer
 verktøyet det, og da kan kundehenvendelser bare følges opp i chatteren på
 kunden (`folg-opp`).
 
@@ -64,7 +64,7 @@ skriv_i_chatter(model="helpdesk.ticket", res_id=<id>, body=<svaret>, as_email=Tr
 
 E-post til kunden går gjennom godkjenning: svaret blir et forslag
 (`venter_paa_godkjenning`) med mottakerne og teksten på kortet, og et menneske
-godkjenner det i Roret-appen eller i Odoo, der teksten kan rettes først. Si
+godkjenner det i Roret-appen eller på web, der teksten kan rettes først. Si
 at svaret venter på godkjenning, ikke at det er sendt. Gikk det rett ut
 (kundens regel tillater det), kontroller `notified_partner_ids` i svaret mot
 lista.
@@ -94,7 +94,7 @@ Ansvarlig er en bruker (res.users), ikke en ansatt. Finn id-en på andre
 saker i `hent_supportsaker`, eller med
 `odoo_search_read("res.users", [["name", "ilike", "<navn>"]], ["id", "name"])`.
 
-Har stadiet `sender_epost_til_kunden`, sender Odoo e-post til kunden når
+Har stadiet `sender_epost_til_kunden`, sender Roret e-post til kunden når
 saken flyttes dit. Si det til brukeren. Flyttingen blir da et forslag med
 malen og mottakeren på kortet, og saken flyttes først når et menneske har
 godkjent det. Avviser verktøyet kallet i stedet (kundens regel slipper

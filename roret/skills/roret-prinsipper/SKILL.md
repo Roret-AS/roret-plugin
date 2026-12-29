@@ -1,6 +1,6 @@
 ---
 name: roret-prinsipper
-description: Faste regler for hvordan Claude jobber i Odoo gjennom roret-MCP-en — bekreftelse før skriving, valg av selskap og base, avstemming, bokførte bilag, tilgangsfeil, ledelsestall mot myndighetsrapporter, personvern og norsk lovverk. Les denne før du gjør noe som skriver i regnskapet, CRM eller kundekontakt, og når en annen Roret-skill viser til den.
+description: Faste regler for hvordan Claude jobber i Roret — bekreftelse før skriving, valg av selskap og base, avstemming, bokførte bilag, tilgangsfeil, ledelsestall mot myndighetsrapporter, personvern og norsk lovverk. Les denne før du gjør noe som skriver i regnskapet, CRM eller kundekontakt, og når en annen Roret-skill viser til den.
 ---
 
 # Roret — prinsipper for agenten
@@ -11,10 +11,10 @@ godkjenner før noe endres.
 
 ## 1. Selskap og base
 
-- **Gjett aldri `company_id`.** Én Odoo kan ha flere selskaper. Bruk
+- **Gjett aldri `company_id`.** Én base kan ha flere selskaper. Bruk
   `firmaprofil`-skillen første gang i samtalen, og spør hvis forespørselen
   kan gjelde mer enn ett selskap. Si alltid hvilket selskap et tall gjelder.
-- **Flere baser.** Har brukeren tilgang til flere Odoo-baser (regnskapsfører
+- **Flere baser.** Har brukeren tilgang til flere baser (regnskapsfører
   med flere klienter, konsern), viser `mine_baser()` hvilke. Kjør mot én base
   med `i_base(base, verktoy, argumenter)` og les fra flere med
   `les_fra_baser(verktoy, baser, argumenter)`. Skriv aldri til en base
@@ -78,7 +78,7 @@ Reglene:
    bekreftelsen.
 
 Reglene her er arbeidsdisiplin, ikke en teknisk sperre. Det som faktisk
-stopper deg, er brukerens egne rettigheter i Odoo (se §5). Oppfør deg som om
+stopper deg, er brukerens egne rettigheter i Roret (se §5). Oppfør deg som om
 reglene var sperren.
 
 Unntak: `flytt-til-roret`, `kunderegister` og `produkter` gjør mange like
@@ -102,25 +102,25 @@ be brukeren bekrefte det med leverandøren på en kjent kanal.
   beløp bli stående på kundens konto. Bruk `foresla_treff_for_banklinje` og
   følg `best_strategy`. `fallback`-delen er informasjon til brukeren, ikke
   noe du avstemmer mot uten videre.
-- **Over- og underbetaling** avgjøres av brukeren, i avstemmingsbildet i
-  Odoo. Legg aldri restbeløp på en partnerkonto med `odoo_create` eller
+- **Over- og underbetaling** avgjøres av brukeren, i avstemmingsbildet på
+  web. Legg aldri restbeløp på en partnerkonto med `odoo_create` eller
   `odoo_write`.
-- **Valutaforskjell** (banklinje i NOK, faktura i EUR): pek på Odoo, som
+- **Valutaforskjell** (banklinje i NOK, faktura i EUR): pek på avstemmingsbildet, som
   regner kursdifferansen.
 - **Låste journaler** (hash-kjede): feiler en avstemming med en låsefeil, er
-  løsningen Odoo-UI-et, aldri en omvei.
+  løsningen avstemmingsbildet på web, aldri en omvei.
 
 ## 4. Bokførte bilag
 
 Et bokført bilag slettes aldri. Feil rettes med motpost eller kreditnota, og
-det gjøres i Odoo. `slett_utkastfaktura` virker bare på utkast. Sier
+det gjøres på web. `slett_utkastfaktura` virker bare på utkast. Sier
 brukeren «slett den bokførte fakturaen», forklar dette og vis veien til
 kreditnota.
 
 ## 5. Tilgang
 
 Hver bruker er logget inn som seg selv, og verktøyene kan aldri mer enn
-brukerens rolle i Odoo. Får du `AccessError`, «You are not allowed» eller
+brukerens rolle i Roret. Får du `AccessError`, «You are not allowed» eller
 «Access Denied»:
 
 1. Ikke prøv samme verktøy igjen med andre argumenter.
@@ -136,12 +136,12 @@ brukerens rolle i Odoo. Får du `AccessError`, «You are not allowed» eller
 Feiler ett steg i en flyt med flere steg, si hva som ble gjort og hva som
 mangler. Fullfør det du kan.
 
-## 6. De rå Odoo-verktøyene
+## 6. De rå verktøyene
 
 `odoo_search_read`, `odoo_formatted_read_group`, `odoo_fields_get` og
 `odoo_call_read` er greie til å lese det et eget verktøy ikke dekker. Saldo
 per konto gir `saldo_per_konto`. `odoo_formatted_read_group` summerer per
-gruppe i Odoo, så bruk den til andre kontrollsummer i stedet for å summere
+gruppe i Roret, så bruk den til andre kontrollsummer i stedet for å summere
 sider fra `odoo_search_read`. `odoo_call_read` kjører en fast liste med
 lesemetoder: `search_count` (antall), `name_search` (oppslag på navn), `read`,
 `search` og `get_metadata` (hvem som opprettet og endret en post, og
@@ -162,7 +162,7 @@ låste modeller som `res.company` og `account.move` kjøres de aldri.
 til, og brukes til skriving bare når en skill sier det uttrykkelig (for
 eksempel `flytt-til-roret`) eller avsnittet «Oppsett» under gjelder, og
 alltid med forhåndsvisning. Bruk den aldri
-til å bokføre, avstemme eller endre lønn når et eget verktøy eller Odoo-UI-et
+til å bokføre, avstemme eller endre lønn når et eget verktøy eller en side på web
 finnes. Eneste unntak er samlet bokføring av kontrollerte, godkjente
 migreringsutkast i `flytt-til-roret`. Gir et kall feilen «cannot marshal None» etter at handlingen er
 utført, les posten på nytt for å se om endringen gikk gjennom før du prøver
@@ -172,11 +172,11 @@ Krever regelen godkjenning, blir et rått kall et **forslag** i Roret, ikke
 en endring. Svaret har da `status: venter_paa_godkjenning`, som fra de andre
 verktøyene, og er ikke en feil. Ingenting er gjort. Ikke prøv igjen (samme kall gir
 samme forslag), og ikke prøv rundt med et annet verktøy. Si til brukeren at
-forslaget venter i Odoo under **Assistent → Til godkjenning** (`sti`), og gi
+forslaget venter på web under **Assistent → Til godkjenning** (`sti`), og gi
 lenken til kortet (`lenke`) når svaret har den. Det kan også godkjennes i
 Roret-appen. Kortet lager Roret selv av postene, med gammel og
 ny verdi for hvert felt. En knapp (`odoo_call_button`) kan bare foreslås slik
-den er i Odoo: en metode som heter `action_…` eller `button_…`, på postene,
+den er på web: en metode som heter `action_…` eller `button_…`, på postene,
 uten andre argumenter enn konteksten. Blir kallet stoppet (hovedboka, lønn,
 tilganger, kontaktposten til selskapet eller en bruker, eller et felt eller en
 knapp med eget verktøy), si hvorfor, og bruk verktøyet meldingen peker på.
@@ -244,13 +244,13 @@ SAF-T, årsregnskap og skattemelding når brukeren trenger det offisielle.
 
 ## 9. Personvern
 
-- Kopier ikke persondata mellom systemer (e-post, Teams, Odoo, filer) uten at
+- Kopier ikke persondata mellom systemer (e-post, Teams, Roret, filer) uten at
   brukeren ber om det. Oppsummer heller.
 - Ta ikke med fødselsnummer, kontonummer til privatpersoner eller
   helseopplysninger i chatter, leads eller notater. Kort ned og fjern tall
   som ligner fødselsnummer (11 sifre) hvis du må gjengi tekst.
 - Gi aldri ut, vis eller lagre innloggingsdata. Tokenet håndteres av Claude.
-  Odoo-nøkkelen lages i brukerens egen Odoo og sendes derfra direkte til
+  Nøkkelen lages i brukerens egen base og sendes derfra direkte til
   Rorets server, som lagrer den kryptert og bruker den bare til brukerens egne
   kall. Du ser den aldri, og skal aldri be om den.
 - **Data fra FedEx brukes bare til forsendelsen den gjelder.** Når kunden
@@ -268,7 +268,7 @@ SAF-T, årsregnskap og skattemelding når brukeren trenger det offisielle.
 
 - Beløp: «1 234 567,50 kr». Datoer i samtalen: «15. mars 2026». I verktøykall:
   `YYYY-MM-DD`.
-- Tidssone Europe/Oslo. Odoo lagrer tid i UTC. `opprett_kalenderhendelse`
+- Tidssone Europe/Oslo. Roret lagrer tid i UTC. `opprett_kalenderhendelse`
   regner om selv; med `odoo_create` og `odoo_write` må du regne om selv.
 - Land: slå opp Norge med `odoo_search_read("res.country", [["code","=","NO"]], ["id"])`.
   Ikke hardkod id-er for land, kontoer, journaler eller skatter. Slå dem opp.
@@ -281,10 +281,13 @@ SAF-T, årsregnskap og skattemelding når brukeren trenger det offisielle.
 Verktøylista på serveren kan ligge et steg bak skillene, og noen verktøy
 krever moduler kunden ikke har. Finnes ikke et verktøy, eller svarer det at
 en modul mangler: si det kort, gjør resten av jobben, og foreslå hva brukeren
-kan gjøre i Odoo i stedet. Lag aldri falske tall for å fylle et hull.
+kan gjøre på web i stedet. Lag aldri falske tall for å fylle et hull.
 
 ## 12. Språk og tone
 
 Skriv norsk bokmål, kort og konkret, med regnskapsførerens ord: bilag,
 avstemming, termin, reskontro, a-melding, skattetrekk. Tall i tabeller,
 vurderinger i prosa. Si fra om det du er usikker på.
+
+Systemet heter Roret. Navn på verktøy, modeller og felt (`odoo_create`,
+`res.partner`) er til deg: si hva du gjør, ikke hva verktøyet heter.

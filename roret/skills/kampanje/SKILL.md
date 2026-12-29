@@ -52,7 +52,7 @@ opprett_kampanje(navn=<navn>, kanaler=["linkedin", "facebook"], company_id=<id>,
 ```
 
 Svaret er et forslag. Si at den markedsansvarlige godkjenner det i
-Roret-appen eller i Odoo. Kall ikke verktøyet på nytt for det samme.
+Roret-appen eller på web. Kall ikke verktøyet på nytt for det samme.
 
 ## Steg 4: Når den er godkjent
 

@@ -55,7 +55,7 @@ Alt i dette steget skriver i regnskapet, også utkastene (`roret-prinsipper`
 §2). Si hvilke filer du lager utkast av, og vent på ja. Ett samlet ja per
 porsjon holder («Jeg lager utkast av disse fem fakturaene. OK?»).
 
-Foretrukket vei er `motta_bilag`. Odoo leser selv EHF/Peppol-XML og
+Foretrukket vei er `motta_bilag`. Roret leser selv EHF/Peppol-XML og
 Factur-X, lager fakturalinjene og henger fila på bilaget.
 
 **Har du et skall (curl), last fila opp utenom samtalen.** Da går den ikke
@@ -85,14 +85,14 @@ motta_bilag(filer=[{"name": "<filnavn med endelse>", "content_base64": "<base64>
 ```
 
 **Kom fakturaen på e-post**, kan e-posten videresendes til
-innkjøpsjournalens e-postadresse. Da går fila rett fra e-post til Odoo, og
+innkjøpsjournalens e-postadresse. Da går fila rett fra e-post til Roret, og
 utkastet lages der. Det forutsetter at basen tar imot e-post (innkommende
 e-post er satt opp). Finn adressen med
 `odoo_search_read("account.journal", [["type", "=", "purchase"]], ["name", "alias_email"], company_id=<id>)`.
 Står `alias_email` tom, tar journalen ikke imot e-post. En vanlig PDF blir
 også der et tomt utkast, som fylles ut med `fyll_bilag` som under.
 
-Ligger fila alt i Odoo som vedlegg på en annen post, for eksempel en
+Ligger fila alt i Roret som vedlegg på en annen post, for eksempel en
 faktura som kom inn på chatteren til en kontakt (`hent_chatter_vedlegg`),
 bruk vedleggets id i stedet for å lese fila ned og sende den opp igjen:
 
@@ -110,7 +110,7 @@ opplastingslenke brukes direkte (`brukt_direkte`). Bruk enten `filer` eller
 utkastene for hver porsjon før du går videre.
 
 En vanlig PDF-faktura uten e-faktura i seg gir et tomt utkast med fila
-påhengt (`dekodet` er `false`, og svaret har en advarsel). Odoo leser ikke
+påhengt (`dekodet` er `false`, og svaret har en advarsel). Roret leser ikke
 vanlige PDF-er. Les dokumentet selv, og fyll ut utkastet med `fyll_bilag`
 (under). Sjekk først om fakturaen hører til et innkjøp: da lages den fra
 innkjøpet i stedet, og PDF-en flyttes dit. Ikke slett det tomme utkastet
@@ -166,7 +166,7 @@ fyll_bilag(move_id=<utkastet>, leverandor="<org.nr., navn eller id>", fakturadat
 - Har leverandøren alt et bilag med samme fakturanummer, avvises kallet, og
   ingenting endres. Vis bilaget, og spør. Sett `tillat_dublett=True` bare
   når brukeren har sagt at det er et annet bilag.
-- I fremmed valuta brukes kursen Odoo har for fakturadatoen. Mangler den,
+- I fremmed valuta brukes kursen Roret har for fakturadatoen. Mangler den,
   avvises kallet: be brukeren hente kursen i Roret. Gjett aldri en kurs.
 - Svaret er kontrollen fra `hent_bilag`, og i tillegg `forslag` (konto og
   MVA-kode leverandøren oftest er ført med) og `maa_slaas_opp`. Forslaget er
@@ -294,9 +294,9 @@ opprett_utlegg_fra_dokument(employee_id=<id>, name="<kort beskrivelse>", total_a
 
 `currency` er valutaen kvitteringen viser, og må alltid med.
 
-Ligger kvitteringen alt i Odoo, bruk `attachment_id` i stedet for
+Ligger kvitteringen alt i Roret, bruk `attachment_id` i stedet for
 `receipt_file`. Utlegget lages som utkast. Den ansatte eller lederen sender
-det til godkjenning i Odoo.
+det til godkjenning i Roret.
 
 ## Steg 5: Arkiver dokumentet på riktig post
 
@@ -308,7 +308,7 @@ kan tas med i samme ja som utkastet, hvis du sa det da:
 flytt_dokument(document_id=<id>, res_model="account.move", res_id=<move_id>, company_id=<id>)
 ```
 
-For et vedlegg som ligger i Odoo, men ikke i arkivet:
+For et vedlegg som ligger i Roret, men ikke i arkivet:
 
 ```
 arkiver_vedlegg(attachment_id=<id>, link_to_record=True, company_id=<id>)

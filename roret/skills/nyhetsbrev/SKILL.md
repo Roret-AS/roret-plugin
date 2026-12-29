@@ -44,7 +44,7 @@ Emne, forhåndsvisningstekst og teksten, i tonen fra profilen. Kravene:
   brevet til eksisterende kunder på unntaket, merker Roret emnet «Reklame:»
   selv.
 - **Avmelding** (markedsføringsloven § 15 og personvernforordningen art. 21):
-  Odoo legger til lenken for å melde seg av. Fjern den aldri.
+  Roret legger til lenken for å melde seg av. Fjern den aldri.
 - **Bare egne tilsvarende ytelser** til kunder på unntaket: tilbud på det
   kundeforholdet bygger på, ikke på noe helt annet.
 
@@ -81,7 +81,7 @@ eller adresser for å sende til dem på andre måter.
 - Mange **uten_samtykke**: det er regelen, ikke en feil. Foreslå å samle inn
   samtykke (skjemaet på nettsiden), ikke å sende likevel.
 - **uten_bekreftelse**: lista eller utsendelsen er ikke bekreftet for
-  unntaket for eksisterende kunder. Det kan bare brukeren bekrefte, i Odoo, og
+  unntaket for eksisterende kunder. Det kan bare brukeren bekrefte, på web, og
   bare når vilkårene er oppfylt: adressen er mottatt ved salg, brevet gjelder
   egne tilsvarende ytelser, og kunden fikk reservere seg da adressen ble
   samlet inn. Slå opp `lov_oppslag("markedsføringsloven § 15 tredje ledd")`
@@ -90,7 +90,7 @@ eller adresser for å sende til dem på andre måter.
 ## Steg 6: Send
 
 - **Til en liste:** brukeren sender eller planlegger utsendelsen i
-  E-postmarkedsføring i Odoo. Porten avgjør på nytt da.
+  E-postmarkedsføring på web. Porten avgjør på nytt da.
 - **Til leads:** `send_masseutsendelse(subject=..., body_html=..., lead_ids=[...], campaign=<utm_navn>, company_id=<id>)`.
   `campaign` er kampanjens `utm_navn` nøyaktig slik `hent_kampanjer` gir det.
   Det er navnet i lenkene. Bruk ikke `navn`, som er tittelen. To kampanjer kan
@@ -99,7 +99,7 @@ eller adresser for å sende til dem på andre måter.
   `kampanjeresultat`. Det blir et forslag som et menneske godkjenner, og
   kortet viser hvor mange som holdes utenfor.
 
-Svarer Odoo at nyhetsbrev krever oppsett hos Roret, er serveren for
+Svarer verktøyet at nyhetsbrev krever oppsett hos Roret, er serveren for
 e-postmarkedsføring ikke satt opp i basen. Da går ingen nyhetsbrev ennå. Si
 det, og be brukeren ta kontakt med Roret. Prøv aldri å sende brevet som vanlig
 e-post i stedet.

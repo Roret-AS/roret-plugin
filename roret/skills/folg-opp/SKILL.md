@@ -1,6 +1,6 @@
 ---
 name: folg-opp
-description: Leser historikk og åpne oppgaver på en kunde eller salgsmulighet i Odoo, oppsummerer hvor saken står, og foreslår og planlegger neste oppfølging. Bruk denne når brukeren vil følge opp en kunde, en deal eller en salgsmulighet, spør «hvor står vi med X», eller vil planlegge neste kontakt.
+description: Leser historikk og åpne oppgaver på en kunde eller salgsmulighet i Roret, oppsummerer hvor saken står, og foreslår og planlegger neste oppfølging. Bruk denne når brukeren vil følge opp en kunde, en deal eller en salgsmulighet, spør «hvor står vi med X», eller vil planlegge neste kontakt.
 ---
 
 # Følg opp en kunde eller salgsmulighet
@@ -37,7 +37,7 @@ hent_fakturaer_som_forfaller(company_id=<company_id>, move_type="out_invoice", p
 Begge tar med fakturaene til kontaktene under kunden.
 
 Er e-post eller kalender koblet til, kan siste kontakt ligge der i stedet for
-i Odoo. Søk på kundens e-postadresse (se `epost-og-kalender`).
+i Roret. Søk på kundens e-postadresse (se `epost-og-kalender`).
 
 ## Steg 3: Oppsummer
 

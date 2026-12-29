@@ -6,7 +6,7 @@ description: Guidet bankavstemming i Roret — henter banklinjer som ikke er avs
 # Avstem bank
 
 Følg `roret-prinsipper` §3 strengt: avstem mot bestemte fakturaer, aldri
-bare mot kundens konto. Over- og underbetaling avgjøres av brukeren i Odoo.
+bare mot kundens konto. Over- og underbetaling avgjøres av brukeren på web.
 Bruk `firmaprofil` for selskapet.
 
 ## Steg 1: Hent banklinjene
@@ -62,7 +62,7 @@ avstem_banklinje_mot_fakturaer(bank_line_id=<id>, invoice_ids=[<id>, <id>], comp
 ```
 
 **`existing_payment`:** det finnes allerede en registrert betaling som venter
-på banklinja si. Er den et utkast, må den bekreftes i Odoo først. Ellers: finn
+på banklinja si. Er den et utkast, må den bekreftes på web først. Ellers: finn
 linja der den venter, vis betalingen, og avstem etter ja:
 
 ```
@@ -77,7 +77,7 @@ ved eksakt treff» gjør Roret det selv.
 
 **`needs_review`:** ingen sikker match. Vis `recommendation`, delvise treff
 og partnerkandidater, og la brukeren velge:
-(a) avstemme i Odoo med delbetaling, (b) hoppe over linja, eller
+(a) avstemme på web med delbetaling, (b) hoppe over linja, eller
 (c) se mer sammenheng (chatter på kunden, andre åpne fakturaer).
 
 **Ikke en faktura** (lønn, skattetrekk, MVA-oppgjør, lån, overføring mellom
@@ -92,13 +92,13 @@ avstem_banklinje_mot_hovedbokslinjer(bank_line_id=<id>, counterpart_line_ids=[<i
 
 **Overføring mellom egne kontoer** (også veksling mellom kronekontoen og en
 valutakonto): banklinja får ofte selskapet selv som partner, og
-bankavstemmingen i Odoo foreslår da kundefordringer eller leverandørgjeld
-som motkonto. Det er feil. Brukeren avstemmer begge sidene i Odoo med
+bankavstemmingen på web foreslår da kundefordringer eller leverandørgjeld
+som motkonto. Det er feil. Brukeren avstemmer begge sidene på web med
 knappen «Interne overføringer». Er de to sidene i hver sin valuta, står
 kursforskjellen igjen på overføringskontoen og føres som agio eller disagio.
 
 **For lite betalt i valuta** (utenlandske banker trekker ofte gebyr av
-beløpet): avstem banklinja mot fakturaen i Odoo. Resten står åpen på
+beløpet): avstem banklinja mot fakturaen på web. Resten står åpen på
 fakturaen til brukeren har ført gebyret. Avskrivning i valuta kan du ikke
 foreslå.
 
@@ -146,4 +146,4 @@ forslag som venter på godkjenning i Roret. Spør så om dere tar neste linje. E
 
 - Avstem aldri uten bekreftelse.
 - Legg aldri restbeløp på en partnerkonto med `odoo_create` eller `odoo_write`.
-- Valutaforskjell eller låst journal: pek på Odoo-UI-et.
+- Valutaforskjell eller låst journal: pek på bankavstemmingen på web.

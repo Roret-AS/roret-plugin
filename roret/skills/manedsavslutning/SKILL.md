@@ -21,7 +21,7 @@ hent_uavstemte_banklinjer(company_id=<id>, date_to="<date_to>", limit=100)
 Status: antall og sum per bankkonto. Mål: null uavstemte linjer i måneden.
 Er det linjer igjen, tilby å ta dem med `avstem-bank`-skillen nå.
 
-Sjekk også at banksaldoen i Odoo stemmer med kontoutskriften på siste dag:
+Sjekk også at banksaldoen i Roret stemmer med kontoutskriften på siste dag:
 `likvidbeholdning(company_id=<id>, as_of_date="<date_to>")`. Be brukeren
 bekrefte mot nettbanken. `balance` er i selskapets valuta. En bankkonto i
 valuta har saldoen slik banken viser den i `balance_in_account_currency`
@@ -58,7 +58,7 @@ følger `roret-prinsipper` §2.
 hent_uavstemte_betalinger(company_id=<id>, limit=100)
 ```
 
-Status: betalinger registrert i Odoo som ikke er avstemt mot bank. Ofte en
+Status: betalinger registrert i Roret som ikke er avstemt mot bank. Ofte en
 dobbeltregistrering eller en betaling som skal matches mot en banklinje.
 
 → Spør før neste steg.
@@ -101,12 +101,12 @@ resultatsammendrag(date_from="<date_from>", date_to="<date_to>", company_id=<id>
 Se etter det som mangler eller er dobbelt: husleie, lønn, avskrivninger,
 forsikring og abonnementer som pleier å komme hver måned. Spør brukeren om
 periodiseringer (forskuddsbetalt, påløpt) som skal føres. Selve
-periodiseringen gjør brukeren eller regnskapsføreren i Odoo.
+periodiseringen gjør brukeren eller regnskapsføreren på web.
 
 Har selskapet bankkontoer, fordringer eller gjeld i valuta, spør om de skal
 omvurderes til kursen på siste dag. Ved årets slutt skal de det
 (regnskapsloven § 5-9, bekreft med `lov_oppslag`). Roret regner ikke ut
-omvurderingen selv ennå: regnskapsføreren fører den som et bilag i Odoo, og
+omvurderingen selv ennå: regnskapsføreren fører den som et bilag på web, og
 reverserer det første dag i neste periode.
 
 → Spør om dere skal lage rapporten.

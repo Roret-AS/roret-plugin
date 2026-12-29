@@ -1,6 +1,6 @@
 ---
 name: frister
-description: Lager selskapets fristkalender ut fra firmaprofilen i Odoo — MVA-melding, a-melding, arbeidsgiveravgift, forskuddstrekk, forskuddsskatt, aksjonærregisteroppgave, skattemelding, generalforsamling og årsregnskap — og viser bare fristene som gjelder selskapet. Bruk denne når brukeren spør «hvilke frister har vi», «når er neste MVA-frist», «hva må gjøres før nyttår», vil ha en årskalender, eller når mandagsbrief eller månedsavslutning trenger kommende frister.
+description: Lager selskapets fristkalender ut fra firmaprofilen i Roret — MVA-melding, a-melding, arbeidsgiveravgift, forskuddstrekk, forskuddsskatt, aksjonærregisteroppgave, skattemelding, generalforsamling og årsregnskap — og viser bare fristene som gjelder selskapet. Bruk denne når brukeren spør «hvilke frister har vi», «når er neste MVA-frist», «hva må gjøres før nyttår», vil ha en årskalender, eller når mandagsbrief eller månedsavslutning trenger kommende frister.
 ---
 
 # Frister
@@ -82,7 +82,7 @@ til 31. desember neste år når brukeren mener det kommende året, og vis en
 
 ## Påminnelser
 
-Tilby å legge fristene som aktiviteter i Odoo for den ansvarlige, etter ja:
+Tilby å legge fristene som aktiviteter i Roret for den ansvarlige, etter ja:
 `hent_aktivitetstyper()` og så
 `planlegg_aktivitet(model="res.partner", res_id=<selskapets partner>, activity_type_id=<gjøremål>, summary=<frist>, date_deadline=<dato>, user_id=<ansvarlig>)`.
 Gjør det for én frist om gangen, eller for en liste brukeren har godkjent.

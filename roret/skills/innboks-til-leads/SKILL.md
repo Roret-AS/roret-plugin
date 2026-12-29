@@ -1,6 +1,6 @@
 ---
 name: innboks-til-leads
-description: Går gjennom e-postinnboksen (Microsoft 365 eller Gmail) etter henvendelser fra mulige kunder, foreslår hvilke som bør bli leads i Odoo CRM, og oppretter dem etter godkjenning. Bruk denne når brukeren vil finne nye leads i e-posten, gjøre kundehenvendelser om til CRM-leads, eller rydde i innboksen for forespørsler som ikke er fulgt opp.
+description: Går gjennom e-postinnboksen (Microsoft 365 eller Gmail) etter henvendelser fra mulige kunder, foreslår hvilke som bør bli leads i Roret, og oppretter dem etter godkjenning. Bruk denne når brukeren vil finne nye leads i e-posten, gjøre kundehenvendelser om til CRM-leads, eller rydde i innboksen for forespørsler som ikke er fulgt opp.
 ---
 
 # Innboks til leads
@@ -91,5 +91,5 @@ finnes (CRM → Leads).
 
 ## Tilgangsfeil
 
-Å opprette leads krever salgsrollen i Odoo. Får du tilgangsfeil, følg
+Å opprette leads krever salgsrollen i Roret. Får du tilgangsfeil, følg
 `roret-prinsipper` §5.

@@ -1,6 +1,6 @@
 ---
 name: kundesjekk
-description: Sjekker en ny kunde eller leverandør i Enhetsregisteret (Brønnøysundregistrene) — riktig navn og adresse, organisasjonsform, MVA-registrering, konkurs eller avvikling, og hvem som har roller — og oppretter eller beriker kontakten i Odoo etter godkjenning. Bruk denne når brukeren skal registrere en ny kunde eller leverandør, vil sjekke et org.nr, lurer på om en motpart er konkurs eller MVA-registrert, eller vil rydde i kundekortet.
+description: Sjekker en ny kunde eller leverandør i Enhetsregisteret (Brønnøysundregistrene) — riktig navn og adresse, organisasjonsform, MVA-registrering, konkurs eller avvikling, og hvem som har roller — og oppretter eller beriker kontakten i Roret etter godkjenning. Bruk denne når brukeren skal registrere en ny kunde eller leverandør, vil sjekke et org.nr, lurer på om en motpart er konkurs eller MVA-registrert, eller vil rydde i kundekortet.
 ---
 
 # Kundesjekk mot Enhetsregisteret
@@ -9,7 +9,7 @@ Selskap: `firmaprofil`. Skriveregler: `roret-prinsipper`.
 
 ## Steg 1: Finn enheten
 
-**Først Rorets eget oppslag.** Roret slår opp i Enhetsregisteret fra Odoo,
+**Først Rorets eget oppslag.** Roret slår opp i Enhetsregisteret selv,
 med org.nr eller navn, og sier samtidig om selskapet alt finnes som kontakt:
 
 ```
@@ -74,7 +74,7 @@ Er enheten konkurs eller under avvikling: anbefal forskuddsbetaling eller å
 avvente, og si at brukeren bør snakke med regnskapsfører eller advokat før
 kreditt gis.
 
-## Steg 4: Dublett i Odoo
+## Steg 4: Dublett i Roret
 
 ```
 finn_kunde(query=<orgnr>)
@@ -114,7 +114,7 @@ opprett_kontakt(name=<navn>, is_company=True, company_registry=<org.nr>,
 `company_registry` er organisasjonsnummeret. Verktøyet sjekker
 kontrollsifferet og setter det også i Rorets norske felt når kunden har det.
 Kom treffet fra Rorets oppslag, står verdiene i `verdier` (bruk
-`verdier.country_id.id` som `country_id`). Avviser Odoo MVA-nummeret, vis
+`verdier.country_id.id` som `country_id`). Avviser Roret MVA-nummeret, vis
 feilen og spør i stedet for å prøve varianter i blinde.
 
 Kontaktpersoner (daglig leder) opprettes bare hvis brukeren ber om det, med

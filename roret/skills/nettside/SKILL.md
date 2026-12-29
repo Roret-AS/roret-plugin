@@ -1,6 +1,6 @@
 ---
 name: nettside
-description: Bygger og endrer nettsiden i Odoo av faste seksjoner med kundens farger og skrift: sider, skjemaer, kalkulatorer, bilder, menyer, omdirigeringer, SEO og kode i head. Bruk når brukeren vil lage en ny side, endre tekst, legge til et skjema eller en kalkulator, eller rydde i menyen.
+description: Bygger og endrer nettsiden i Roret av faste seksjoner med kundens farger og skrift: sider, skjemaer, kalkulatorer, bilder, menyer, omdirigeringer, SEO og kode i head. Bruk når brukeren vil lage en ny side, endre tekst, legge til et skjema eller en kalkulator, eller rydde i menyen.
 ---
 
 # Nettside
@@ -24,7 +24,7 @@ Svaret fra `les_nettside` har `versjon`, og `spraak_ulike` sier om et annet spr�
 har egen tekst.
 
 `hent_nettsideseksjoner` gir seksjonene sidene bygges av, og kundens tema:
-fargene, skriften og logoen fra selskapets merkevare i Odoo, med kontrasten regnet
+fargene, skriften og logoen fra selskapets merkevare i Roret, med kontrasten regnet
 ut. Seksjonene er `topp`, `arbeidssituasjon`, `demonstrasjon`,
 `tekst_bilde`, `kort`, `priser`, `sporsmal`, `skjema` og
 `referanser`. Hver har `bruk` (når den passer), `variasjon` (hva som kan gjentas
@@ -60,7 +60,7 @@ lagre_nettstedkode(website_id=<id>, felt="head", innhold=<det som sto der + tema
 til slutt. Bytt hver `[[plassholder]]` med tekst, og skriv `&amp;` for `&`. Ingen
 `[[ ]]` skal stå igjen. Hvert bilde har alt-tekst som sier hva det viser. Ikke
 legg farger, skrifter eller `style` i seksjonene: fargene kommer fra temaet.
-Priser hentes fra Odoo, aldri fra hukommelsen.
+Priser hentes fra Roret, aldri fra hukommelsen.
 
 Bruk `arbeidssituasjon` med en knapp til `#demonstrasjon` når du viser en
 oppgave. Bruk `demonstrasjon` én gang med tre skjermbilder. Merk eksempeldata
@@ -91,8 +91,8 @@ nett, gi `url`: Roret henter det selv, så fila går ikke gjennom samtalen.
 siden. Bruk bare bilder kunden har rett til å bruke.
 
 ```
-last_opp_nettsidebilde(website_id=<id>, navn="brann.webp", url="https://…/brann.webp")
-last_opp_nettsidebilde(website_id=<id>, navn="ikon.png", innhold_base64=<base64>)
+last_opp_nettsidebilde(website_id=<id>, navn="<filnavnet>", url="<adressen til bildet>")
+last_opp_nettsidebilde(website_id=<id>, navn="<filnavnet>", innhold_base64=<base64>)
 ```
 
 Når Markedsbilder er installert, kan du velge en godkjent fil og bruke
@@ -100,10 +100,10 @@ webkopien i et privat utkast. Angi bare én adresse i hvert `srcset`.
 
 ```
 hent_markedsbilder(kanal="nett")
-last_opp_nettsidebilde(website_id=<id>, navn="motiv.webp", bibliotek_id=<id>)
+last_opp_nettsidebilde(website_id=<id>, navn="<filnavnet>", bibliotek_id=<id>)
 ```
 
-**Skjemaer:** bruk seksjonen `skjema`. Den sender til CRM med Odoos eget skjema og
+**Skjemaer:** bruk seksjonen `skjema`. Den sender til CRM med det innebygde skjemaet og
 har CSRF-tokenet. Feltnavnene er feltene i `crm.lead` og må ikke døpes om. Lag
 takkesiden den sender til (`skjema_takk`) før skjemaet publiseres. Avkrysning for
 samtykke til markedsføring kan ikke lages her, fordi den er Rorets samtykkeboks.
@@ -117,9 +117,9 @@ og `<xpath>`. `position="before"` og `"after"` på en enkel XPath (`//main`,
 ## Skript og kalkulatorer
 
 Nytt JavaScript blir et forslag: `status` er `venter_paa_godkjenning`, og et
-menneske ser koden og godkjenner den i Roret eller i Odoo. Si det til brukeren,
+menneske ser koden og godkjenner den i Roret. Si det til brukeren,
 og ikke prøv å komme rundt det. Svarer verktøyet at Roret ikke kan lage et forslag
-ennå, må brukeren gjøre det i Odoo eller slå på verktøyet for basen.
+ennå, må brukeren gjøre det på web eller slå på verktøyet for basen.
 
 Prøv med `dry_run=True` først. Da ser du hva kontrollen finner, uten at noe
 skrives. Det som står på siden fra før, teller ikke, så en tekstendring på en side
@@ -132,11 +132,11 @@ aldri en `<script>` uten at brukeren ba om det.
 
 QWeb-uttrykk som kaller noe (`request.env…`, `.sudo()`, `search()`), `t-raw`,
 ukjente direktiver, to attributter med samme navn og elementer inne i `<script>`
-eller `<style>` nektes, og godkjenning hjelper ikke. Trengs data fra Odoo på en
+eller `<style>` nektes, og godkjenning hjelper ikke. Trengs data fra Roret på en
 side, er et lesende uttrykk som `t-out="product.name"` mulig som forslag. Trengs
 mer, må det bli en modul.
 
-Stier Odoo selv bruker (`/web`, `/my`, `/odoo` …) kan ikke brukes. Maler fra
+Stier Roret selv bruker (`/web`, `/my`, `/odoo` …) kan ikke brukes. Maler fra
 Enterprise-moduler leses og arves ikke.
 
 ## Steg 3: Sjekk

@@ -422,7 +422,7 @@ Roret:
   dag.
 - **Bank:** Roret-kunder avtaler bankintegrasjonen med Roret. Inntil den er
   på plass, kan kontoutskrifter (camt.053) lastes ned fra nettbanken og leses
-  inn i Odoo.
+  inn i Roret.
 - **KID:** banken må levere OCR-fila til Roret. De åpne fakturaene har
   beholdt sin opprinnelige KID, så innbetalinger på gamle fakturaer finner
   riktig faktura.

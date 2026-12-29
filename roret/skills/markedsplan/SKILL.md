@@ -84,7 +84,7 @@ oppdater_markedsprofil(company_id=<id>, endringer={
 ```
 
 Svaret er et forslag som venter på godkjenning. Si til brukeren at den
-markedsansvarlige godkjenner det i Roret-appen eller i Odoo, og at kortet
+markedsansvarlige godkjenner det i Roret-appen eller på web, og at kortet
 viser hva som står nå og hva som blir nytt. Kall ikke verktøyet på nytt for
 det samme.
 
@@ -92,7 +92,7 @@ det samme.
 
 Profilen har også rammene for Assistent: et beløpstak per måned og hva
 Assistent kan gjøre uten godkjenning. Dem kan du ikke foreslå. Spør om
-brukeren vil sette dem, og si at det gjøres i Markedsføring i Odoo. Uten
+brukeren vil sette dem, og si at det gjøres i Markedsføring på web. Uten
 beløpstak krever alt som koster penger, godkjenning.
 
 ## Samtykket

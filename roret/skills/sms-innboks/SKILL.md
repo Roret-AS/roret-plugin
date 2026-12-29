@@ -5,7 +5,7 @@ description: Går gjennom innkommende SMS-svar til selskapets nummer som må fø
 
 # SMS-innboks
 
-SMS fra Odoo sendes fra selskapets nummer, og svarene kommer inn i Odoo. Et
+SMS fra Roret sendes fra selskapets nummer, og svarene kommer inn i Roret. Et
 svar kobles til posten SMS-en ble sendt fra (kunde, oppgave, sak), står som
 notat i chatteren der, og gir den som sendte SMS-en en aktivitet. Svar som
 ikke kan kobles, havner i «Må følges opp».
@@ -86,7 +86,7 @@ svar_pa_sms(svar_id=<id>, body=<tekst>, dry_run=False)
 
 **Et svar til en kunde går gjennom godkjenning** (#1940): svaret blir et
 forslag (`venter_paa_godkjenning`) med nummeret og teksten på kortet, og et
-menneske godkjenner det i Roret-appen eller i Odoo under Assistent → Til
+menneske godkjenner det i Roret-appen eller på web under Assistent → Til
 godkjenning, der teksten kan rettes først. Si at svaret venter på
 godkjenning, ikke at det er sendt. Et svar til en kollega går rett ut.
 
@@ -95,7 +95,7 @@ forslaget er godkjent. Bruk `marker_behandlet=False` hvis det skal bli
 stående i «Må følges opp».
 
 Blir det tungt å godkjenne hvert svar, si at en administrator kan slakke
-regelen for `svar_pa_sms` i Odoo, under Assistent → Konfigurasjon → Regler:
+regelen for `svar_pa_sms` på web, under Assistent → Konfigurasjon → Regler:
 «uten godkjenning», eller en grense i antall mottakere utenfor bedriften.
 Det er bedriftens valg, og Claude endrer ikke regelen.
 
@@ -117,7 +117,7 @@ krever alltid minst den ene bekreftelsen.
 ## Spesialtilfeller
 
 - **«STOPP» eller avmelding:** ikke svar. Kvitter ut, og si at kontakten bør
-  tas ut av fremtidige utsendelser i Odoo.
+  tas ut av fremtidige utsendelser i Roret.
 - **Flere SMS fra samme nummer:** svar én gang.
 - **Uten avsendernummer:** kan bare kvitteres ut.
 - **Utenlandsk nummer:** `svar_pa_sms` avviser numre som ikke er norske
