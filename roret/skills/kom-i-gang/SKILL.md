@@ -112,6 +112,10 @@ senere.
 
 ## Steg 5: E-post og kalender (valgfritt)
 
+Har brukeren e-posten sin i Roret, slår hen på tilgangen på siden «Koble Claude
+til Roret», under «E-posten din». Da kan Claude søke i den, lese den og lage
+utkast, og brukeren sender selv. Se `epost-og-kalender`.
+
 Bruker bedriften Microsoft 365 eller Google Workspace, kan brukeren legge til
 den koblingen i Claude (samme sted som i steg 1) og logge inn med
 jobbkontoen. Da kan Claude finne kundehenvendelser i innboksen

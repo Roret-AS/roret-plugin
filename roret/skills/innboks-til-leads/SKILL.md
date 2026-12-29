@@ -8,9 +8,10 @@ description: Går gjennom e-postinnboksen (Microsoft 365 eller Gmail) etter henv
 Finn kundehenvendelser i e-posten som ikke er i CRM ennå, og gjør dem om til
 leads når brukeren sier ja.
 
-**Forutsetninger:** roret-MCP-en og en e-post-connector (Microsoft 365 eller
-Gmail) er koblet til. Mangler e-post-connectoren, be brukeren koble den til
-under Innstillinger → Connectors og prøve igjen. Skriveregler:
+**Forutsetninger:** roret-MCP-en og brukerens e-post: enten i Roret
+(`sok_epost` svarer) eller en connector for Microsoft 365 eller Gmail. Bruk
+Roret når begge finnes, og bare den ene (`epost-og-kalender`). Mangler begge,
+be brukeren koble til e-posten i Roret eller under Innstillinger → Connectors. Skriveregler:
 `roret-prinsipper`.
 
 ## Steg 1: Periode og selskap
@@ -22,8 +23,9 @@ under Innstillinger → Connectors og prøve igjen. Skriveregler:
 
 ## Steg 2: Søk i innboksen
 
-Bruk connectorens e-postsøk (`outlook_email_search` for Microsoft 365, Gmails
-søk for Google) for perioden. Utelat som standard:
+Bruk `sok_epost` i Roret (nyeste først, bla med `side` til perioden er dekket),
+eller connectorens e-postsøk (`outlook_email_search` for Microsoft 365, Gmails
+søk for Google). Utelat som standard:
 
 - avsendere på selskapets eget domene
 - automatiske avsendere: noreply, no-reply, ikke-svar, postmaster,

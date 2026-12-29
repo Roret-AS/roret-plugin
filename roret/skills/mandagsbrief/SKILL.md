@@ -23,7 +23,8 @@ La `fra` være i dag og `til` søndag denne uka. Datoer som `YYYY-MM-DD`.
    Bruk `antall` og `sum_restbelop`.
 4. Møter: `hent_kalenderhendelser(date_from=<fra>, date_to=<til>, company_id=<id>)`.
    Er Microsoft 365- eller Google-kalenderen koblet til, ta med møtene
-   derfra også (se `epost-og-kalender`), uten dubletter.
+   derfra også (se `epost-og-kalender`), uten dubletter. Synker brukeren
+   kalenderen med Roret, er det de samme møtene.
 5. Egne oppgaver: `hent_aktiviteter(only_my=True, state="overdue")` og
    `hent_aktiviteter(only_my=True, state="today")`.
 6. Styret (bare med Styring): `hent_oppfolgingspunkter(only_open=True, company_id=<id>)`.
