@@ -27,12 +27,12 @@ Spør hvis det ikke er klart:
   (Innstillinger → Brukere).
 
 I begge gir administratoren hos bedriften Assistent, ikke Roret. Roret lager
-heller ingen innlogging til Claude: brukeren logger inn med Microsoft eller
-Google.
+heller ingen innlogging til Claude: brukeren logger inn med Microsoft,
+Google eller Roret-kontoen.
 
 Brukeren trenger: et Claude-abonnement som støtter plugins og koblinger, en
-jobbkonto hos Microsoft eller Google med samme e-postadresse som brukeren i
-Roret, og Assistent på brukeren.
+jobbkonto hos Microsoft eller Google, eller en Roret-konto, med samme
+e-postadresse som brukeren i Roret, og Assistent på brukeren.
 
 ## Steg 1: Logg inn på Roret-koblingen
 
@@ -46,15 +46,17 @@ gang må brukeren logge inn:
    innloggingsside.
 3. Velg **Microsoft** eller **Google**, og logg inn med jobbkontoen som har
    samme e-postadresse som brukeren din i Roret. Første gang lages
-   innloggingen av seg selv. Feltene for e-post og passord på siden gjelder
-   bare innlogginger Roret har laget.
+   innloggingen av seg selv. Har brukeren Roret-kontoen, velger hen **Logg inn
+   med passnøkkel**. Passordet brukeren har i Roret, virker ikke her: feltene
+   for e-post og passord gjelder bare innlogginger Roret har laget for hånd.
 4. Godkjenn tilgangen. Koblingen skal nå stå som tilkoblet.
 
 Vent på bekreftelse. Feiler det, se feilsøkingen nederst.
 
-Har bedriften verken Microsoft eller Google, kan brukeren lage en
-Google-konto med jobbadressen sin. Går ikke det, skriv til support@roret.no,
-så lager Roret en innlogging med passord.
+Har bedriften verken Microsoft eller Google, kan administratoren gi den
+ansatte Roret-kontoen fra Personal, når den er slått på hos bedriften. Ellers
+kan brukeren lage en Google-konto med jobbadressen sin. Går ikke det, skriv til
+support@roret.no.
 
 ## Steg 2: Er brukeren koblet til?
 
@@ -152,7 +154,7 @@ Foreslå én ting ut fra situasjonen, og gjør den med brukeren:
 |---|---|
 | Koblingen står som «needs authentication» | Gjør steg 1 på nytt |
 | 401 eller «invalid_token» | Innloggingen er utløpt. Logg inn på nytt |
-| «Feil e-postadresse eller passord» på innloggingssiden | Bruk knappen Microsoft eller Google, ikke feltene. Har bedriften verken Microsoft eller Google, se slutten av steg 1 |
+| «Feil e-postadresse eller passord» på innloggingssiden | Passordet i Roret virker ikke her. Bruk knappen Microsoft, Google eller «Logg inn med passnøkkel», ikke feltene. Har bedriften verken Microsoft eller Google, se slutten av steg 1 |
 | «Ikke koblet til noen base» | Steg 3 |
 | Koden er utløpt | Kjør `koble_til_odoo()` på nytt. Koden gjelder i 10 minutter |
 | Siden sier at koden tilhører en annen Claude-konto | Har brukeren laget koden selv, er innloggingen i steg 1 en annen e-postadresse enn brukeren i Roret. Logg inn på koblingen på nytt med kontoen som har samme adresse, og lag en ny kode. Har noen andre sendt koden, ikke bruk den |
