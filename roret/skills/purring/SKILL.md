@@ -39,29 +39,33 @@ Skill kladder og ignorerte purrelinjer fra sendte påminnelser.
 
 ## Steg 2: Hvilket trinn står kravene på
 
-Roret har et norsk purreløp (modulen `l10n_no_account_followup` oppå
-purremotoren `account_credit_control`). Har kunden det, står hvert krav på et
-trinn. Bekreft feltene først med `odoo_fields_get("credit.control.line")`,
-og hent deretter:
+Har kunden det norske purreløpet, sier ett kall hvor hver faktura står:
 
 ```
-odoo_search_read("credit.control.line", [["partner_id","=",<kunde>],["state","not in",["sent","ignored"]]], ["invoice_id","policy_level_id","state","date_due","amount_due","balance_due","channel"])
+hent_purringer(company_id=<id>)
 ```
+
+- `purrelop` er trinnene: dagene, gebyret, renten, og om de sendes av seg selv.
+  Er det null, har ikke selskapet satt opp purring. Hopp til steg 4.
+- `fakturaer` viser siste varsel, det neste (`neste_varsel`), om det kan sendes
+  nå, og hva som er i veien (`melding`). Les opp `melding` når noe er i veien.
+- `uavstemte_innbetalinger` over 0 betyr at en av fakturaene kan være betalt.
+  Gjør steg 1 ferdig først.
+- `kunden_har_til_gode`: kunden har betalt for mye, eller har en kreditnota som
+  ikke er brukt. Avklar det før du purrer.
 
 Forklar på norsk hva som står for tur: påminnelse, purring med gebyr, eller
-inkassovarsel. Feiler kallet fordi modellen ikke finnes, har kunden ikke
-purreløpet. Hopp til steg 4.
+inkassovarsel. Finnes ikke verktøyet, har kunden ikke purreløpet. Hopp til
+steg 4.
 
 ## Steg 3: Regler, satser og forbruker mot næringsdrivende
 
 Forsinkelsesrenten endres hvert halvår, purregebyret når inkassosatsen
 endres, og alt kan endres ved lovendringer. **Skriv aldri et beløp eller
-en prosent uten å ha slått det opp.** Har kunden purreløpet, ligger satsene
-som data:
-
-```
-odoo_search_read("l10n.no.followup.rate", [["active","=",True]], ["code","valid_from","value"], order="code, valid_from desc")
-```
+en prosent uten å ha slått det opp.** Har kunden purreløpet, står satsene som
+gjelder i dag, i `satser` i svaret fra `hent_purringer`. Er `satser_utdatert`
+ikke tom, har Finanstilsynet satt nye som ikke er lagt inn. Si det, og la
+brukeren legge dem inn før noe sendes, ellers blir kravet feil.
 
 Ellers: `lov_oppslag("purregebyr og inkassovarsel, maksimalt gebyr og frister")`
 og `lov_oppslag("forsinkelsesrente sats")`. Oppgi lov og paragraf.
@@ -131,12 +135,26 @@ odoo_call_read("credit.control.run", "search_count", args=[[]], company_id=<id>)
 
 Spør brukeren hva de vil:
 
-**(a) Kjør purreløpet i Roret** (anbefalt når kunden har det). Første gang:
-gå gjennom «Før første kjøring» over. Brukeren gjør
-det selv på web under menyen **Purring** (på engelsk «Credit Control»): lag
-en ny kjøring, se gjennom linjene, og send. Gebyr og rente lages da automatisk og riktig, og vaktene
-over gjelder. Du kan vise hva kjøringen kommer til å ta med (steg 2), men
-du starter den ikke.
+**(a) Send varselet i purreløpet** (anbefalt når kunden har det). Første gang:
+gå gjennom «Før første kjøring» over. Ta bare med fakturaer der
+`kan_sendes_naa` er true, og vis kundene, fakturaene og trinnet først:
+
+```
+send_purring(invoice_ids=[<faktura>, ...], company_id=<id>)
+```
+
+Det blir et kort brukeren godkjenner i Roret, med mottakerne, gebyret og
+renten. Ingenting sendes før det er godkjent. Gebyr og rente lages av Roret, og
+vaktene over gjelder. Varsler som går med brev eller telefon, gjør brukeren
+selv på web under **Purring**.
+
+**Skal en faktura vente** (avtalt utsettelse, klage, tvist):
+`utsett_purring(invoice_id=<faktura>, til_dato="<ÅÅÅÅ-MM-DD>", grunn="<kort>")`.
+Den daglige kjøringen hopper over den til datoen.
+
+**Skal purringen gå av seg selv**, eller med andre dager, gebyr eller
+minstebeløp: `oppdater_purreoppsett`. Også det er et kort, og det viser hva den
+daglige kjøringen purrer neste gang. Nye trinn og tekster lages på web.
 
 **(b) Vennlig påminnelse fra deg**, for et krav som ikke har nådd første
 purretrinn, eller når kunden ikke har purreløpet. Den har ikke gebyr.
