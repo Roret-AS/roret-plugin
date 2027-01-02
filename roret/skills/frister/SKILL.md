@@ -1,6 +1,6 @@
 ---
 name: frister
-description: Lager selskapets fristkalender ut fra firmaprofilen i Roret — MVA-melding, a-melding, arbeidsgiveravgift, forskuddstrekk, forskuddsskatt, aksjonærregisteroppgave, skattemelding, generalforsamling og årsregnskap — og viser bare fristene som gjelder selskapet. Bruk denne når brukeren spør «hvilke frister har vi», «når er neste MVA-frist», «hva må gjøres før nyttår», vil ha en årskalender, eller når mandagsbrief eller månedsavslutning trenger kommende frister.
+description: Lager selskapets fristkalender ut fra firmaprofilen i Roret — MVA-melding, a-melding, arbeidsgiveravgift, forskuddstrekk, forskuddsskatt, SkatteFUNN (signering av timelister og rapporter til Forskningsrådet), aksjonærregisteroppgave, skattemelding, generalforsamling og årsregnskap — og viser bare fristene som gjelder selskapet. Bruk denne når brukeren spør «hvilke frister har vi», «når er neste MVA-frist», «hva må gjøres før nyttår», vil ha en årskalender, eller når mandagsbrief eller månedsavslutning trenger kommende frister.
 ---
 
 # Frister
@@ -15,9 +15,12 @@ frister(company_id=<id>, date_from="YYYY-MM-DD", date_to="YYYY-MM-DD")
 
 Standard er de neste 60 dagene, og tidsrommet kan være høyst to år. Svaret
 har dato, frist, periode og hjemmel for MVA-melding og betaling, a-melding,
-arbeidsgiveravgift, forskuddstrekk og forskuddsskatt. En frist som faller på
-helg eller helligdag, er flyttet til neste virkedag (`flyttet_fra` er datoen
-i loven). MVA-fristene begynner ved terminen selskapet ble registrert i
+arbeidsgiveravgift, forskuddstrekk og forskuddsskatt. Har selskapet et
+prosjekt i SkatteFUNN, er også signeringen av timelister hvert kvartal,
+status- og sluttrapporten til Forskningsrådet og skattemeldingen med revisors
+bekreftelse med. En frist som faller på helg eller helligdag, er flyttet til
+neste virkedag (`flyttet_fra` er datoen i loven), men ikke signeringen og
+rapportene. MVA-fristene begynner ved terminen selskapet ble registrert i
 Merverdiavgiftsregisteret (`mva.registrert_fra` i `firmaprofil`), og slutter
 før slettingen.
 
@@ -37,10 +40,11 @@ To regler som ofte er feil i gamle oversikter:
 
 ## Steg 2: Årsoppgjøret
 
-Fristene for årsoppgjøret er ikke med i verktøyet. Har selskapet Styring,
-gir `styrets_oversikt(company_id=<id>)` dem slik Roret har regnet dem
+Resten av fristene for årsoppgjøret er ikke med i verktøyet. Har selskapet
+Styring, gir `styrets_oversikt(company_id=<id>)` dem slik Roret har regnet dem
 (generalforsamling, årsregnskap, skattemelding, innkallinger). Bruk dem når
-de finnes.
+de finnes. Rapportene og skattemeldingen for et SkatteFUNN-prosjekt står begge
+steder. Vis dem én gang.
 
 Ellers er dette de vanlige fristene for et selskap med kalenderår som
 regnskapsår. **Bekreft dem med `lov_oppslag` (eller skatteetaten.no og
@@ -86,6 +90,12 @@ Tilby å legge fristene som aktiviteter i Roret for den ansvarlige, etter ja:
 `hent_aktivitetstyper()` og så
 `planlegg_aktivitet(model="res.partner", res_id=<selskapets partner>, activity_type_id=<gjøremål>, summary=<frist>, date_deadline=<dato>, user_id=<ansvarlig>)`.
 Gjør det for én frist om gangen, eller for en liste brukeren har godkjent.
+Fristene for SkatteFUNN minner Roret om selv når Styring er installert: fire
+uker før rapportene og skattemeldingen, og én uke før kvartalet er slutt.
+Påminnelsen går til den som står i «Varsle om frister» på prosjektet, eller til
+alle som fører regnskapet når feltet er tomt. Lag ikke en til. Bare
+prosjektleder, prosjektadministrator og organisasjonsrepresentant kan sende
+rapporten til Forskningsrådet.
 
 ## Ansvar
 

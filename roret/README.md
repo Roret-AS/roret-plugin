@@ -154,7 +154,7 @@ oppfylt, og innlegg godkjennes av den markedsansvarlige før de publiseres.
 | Skill | Hva den gjør |
 |---|---|
 | `mandagsbrief` | Uka som kommer: frister, forfalte poster, møter, oppgaver og markedsføringen |
-| `frister` | Selskapets fristkalender: MVA, a-melding, skattetrekk, årsoppgjør |
+| `frister` | Selskapets fristkalender: MVA, a-melding, skattetrekk, SkatteFUNN, årsoppgjør |
 
 ### Flytte til Roret
 
