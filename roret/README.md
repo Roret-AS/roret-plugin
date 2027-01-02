@@ -103,10 +103,12 @@ eksempel `/roret:purring`.
 | Skill | Hva den gjør |
 |---|---|
 | `bokfor-bilag` | Fra innboks til bokført leverandørfaktura, kvittering eller utlegg |
-| `avstem-bank` | Avstemmer banklinjer mot bestemte fakturaer |
+| `avstem-bank` | Viser om banken er ajour, og avstemmer banklinjene mot bestemte fakturaer, mange om gangen |
+| `rydd-reskontro` | Lukker åpne poster som hører sammen, og flytter betalinger som står feil |
 | `likviditet` | Penger i banken nå, og hva som går inn og ut de neste 30–60 dagene |
 | `manedsavslutning` | Månedsavslutning steg for steg, med godkjenning underveis |
-| `mva-termin` | Kontrollerer MVA-grunnlaget før fristen |
+| `mva-termin` | Går gjennom MVA-terminen før fristen, og henter tallene til meldingen |
+| `arsoppgjor` | Hva som gjenstår før året avsluttes, anlegg og avskrivninger, innsendingene med frist, og SAF-T-fila |
 | `purring` | Forfalte krav, purreløp og vennlige påminnelser, etter norske regler |
 | `lonn-forberedelse` | Sjekkliste før lønnskjøringen og a-meldingen |
 | `manedsrapport` | Resultat, kunder, likviditet og utestående for en måned |

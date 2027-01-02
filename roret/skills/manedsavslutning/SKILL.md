@@ -15,17 +15,23 @@ forrige måned). Regn ut `date_from` (første dag) og `date_to` (siste dag).
 ## Steg 1: Bank
 
 ```
-hent_uavstemte_banklinjer(company_id=<id>, date_to="<date_to>", limit=100)
+bankstatus(company_id=<id>, date_from="<date_from>", date_to="<date_to>")
 ```
 
-Status: antall og sum per bankkonto. Mål: null uavstemte linjer i måneden.
-Er det linjer igjen, tilby å ta dem med `avstem-bank`-skillen nå.
+Status per bankkonto. Målet er `ferdig`: alt er avstemt, hovedboka er lik
+bankens saldo, og utskriftene dekker hele måneden. Er `bankens_saldo_dato` før
+den siste dagen i måneden, si datoen. Da har Roret hentet fra banken etterpå uten
+å finne flere bevegelser.
 
-Sjekk også at banksaldoen i Roret stemmer med kontoutskriften på siste dag:
-`likvidbeholdning(company_id=<id>, as_of_date="<date_to>")`. Be brukeren
-bekrefte mot nettbanken. `balance` er i selskapets valuta. En bankkonto i
-valuta har saldoen slik banken viser den i `balance_in_account_currency`
-(med `account_currency`): det er den som skal stemme med kontoutskriften.
+- `uavstemt`: tilby å ta linjene med `avstem-bank`-skillen nå. Se også på
+  `uavstemt.eldste`: linjer fra tidligere måneder må tas først.
+- `avvik`: hovedboka og banken er ikke enige, eller en utskrift mangler. Følg
+  steg 1 i `avstem-bank`.
+- `uten_utskrift`: utskriftene stopper før måneden er over. `dekket_til` sier
+  hvor langt de går, og er tom når Roret ikke har noen. Brukeren laster opp
+  resten med «Importer kontoutskrift» under Økonomi → Bank. Er det ikke flere
+  bevegelser, bekrefter brukeren `bokfort_saldo` mot nettbanken på siste dag. En
+  konto i valuta har saldoen i den valutaen.
 
 → «Bank er ferdig / har N linjer igjen. Gå videre til bilag?»
 
@@ -60,6 +66,18 @@ hent_uavstemte_betalinger(company_id=<id>, limit=100)
 
 Status: betalinger registrert i Roret som ikke er avstemt mot bank. Ofte en
 dobbeltregistrering eller en betaling som skal matches mot en banklinje.
+
+Kontroller reskontroen mot hovedboka samtidig. Den viser hva hver kunde
+skylder, og hva selskapet skylder leverandørene, på siste dag i måneden:
+
+```
+reskontro(reskontro="kunder", as_of_date="<date_to>", company_id=<id>)
+reskontro(reskontro="leverandorer", as_of_date="<date_to>", company_id=<id>)
+```
+
+Er `uten_kontakt` ikke 0, er noe ført på kontoen uten kunde eller leverandør.
+Ligger det poster som skulle vært lukket mot hverandre, eller står noen på
+feil side (`feil_vei`), tilby `rydd-reskontro`.
 
 → Spør før neste steg.
 
@@ -118,7 +136,7 @@ Avslutt med en sjekkliste:
 
 ```
 ## Månedsavslutning <måned> — <selskap>
-- [x] Bank avstemt (saldo bekreftet mot nettbanken)
+- [x] Bank avstemt, og lik bankens saldo
 - [x] Innboks tom
 - [ ] 2 utkast står igjen (leverandør X, Y), venter på svar
 - [x] Ingen uavstemte betalinger
@@ -127,12 +145,24 @@ Avslutt med en sjekkliste:
 - [ ] Periodisering av forsikring, regnskapsfører tar det
 ```
 
-Foreslå at perioden låses når alt er ferdig (låsedato for regnskapet og for
-MVA). I Roret gjør brukeren det selv, med rollen Regnskap, under
-Regnskap → Bokføring → Lås periode. Datoen kan bare flyttes framover og ikke
-ligge fram i tid, og regnskapet låses ikke forbi en banktransaksjon som ikke
-er avstemt. Å åpne en låst periode igjen gjør Roret (support@roret.no), så få
-brukeren til å se over datoen før hen låser. I Roret for Odoo gjør administratoren hos
+## Steg 9: Lås perioden
+
+Se hva som er låst fra før med `regnskapsperioder(company_id=<id>)`. Er alt
+ferdig, foreslå å låse måneden:
+
+```
+laas_periode(regnskap_til="<date_to>", company_id=<id>)
+```
+
+Det er alltid et kort brukeren godkjenner i Roret, og kortet sier fra om
+utkast, MVA-meldinger som mangler, og bankkontoer der kontoutskriften stopper
+før datoen. Lås MVA-en (`mva_til`) først når meldingen
+for terminen er levert. Datoen kan bare flyttes framover og ikke ligge fram i
+tid, og regnskapet låses ikke forbi en banktransaksjon som ikke er avstemt. Å
+åpne en låst periode igjen gjør Roret (support@roret.no), så få brukeren til å
+se over datoen før hen godkjenner.
+
+Mangler verktøyet, gjør brukeren det selv: i Roret med rollen Regnskap, under
+Økonomi → Bokføring → Lås periode. I Roret for Odoo gjør administratoren hos
 bedriften det under Regnskap → Konfigurasjon → Innstillinger. Les datoene
-tilbake etterpå:
-`odoo_search_read("res.company", [["id", "=", <id>]], ["fiscalyear_lock_date", "tax_lock_date"])`.
+tilbake etterpå med `regnskapsperioder(company_id=<id>)`.

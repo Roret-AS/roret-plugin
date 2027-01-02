@@ -170,7 +170,9 @@ fyll_bilag(move_id=<utkastet>, leverandor="<org.nr., navn eller id>", fakturadat
   avvises kallet: be brukeren hente kursen i Roret. Gjett aldri en kurs.
 - Svaret er kontrollen fra `hent_bilag`, og i tillegg `forslag` (konto og
   MVA-kode leverandøren oftest er ført med) og `maa_slaas_opp`. Forslaget er
-  bare et forslag. Står det noe i `maa_slaas_opp` (kjøp fra utlandet, en
+  bare et forslag. Vil du vite mer før du velger konto, viser
+  `hent_konteringsforslag(move_id=<id>, company_id=<id>)` hvordan lignende
+  linjer er ført før, også hos andre leverandører. Står det noe i `maa_slaas_opp` (kjøp fra utlandet, en
   eiendelskonto), slå opp regelen med `lov_oppslag` før du bokfører, og
   oppgi paragrafen til brukeren. `kontroll.avvik_total` sier om totalen
   avviker fra dokumentet.
@@ -210,6 +212,18 @@ leverandørens org.nr., så sett leverandørens fakturanummer som `ref` når
 fakturaen lages. Er fakturaen alt bokført, flyttes ingenting herfra: be
 brukeren legge PDF-en ved fakturaen i Roret.
 
+**Ble ett kjøp til flere utkast?** Fakturaen og timelista, eller sidene av samme
+kvittering, kan være kommet som hver sin fil. Vis brukeren hvilke du mener hører
+sammen, og samle filene på det utkastet som skal bokføres:
+
+```
+slaa_sammen_bilag(move_id=<utkastet som beholdes>, andre_ids=[<id>, <id>], company_id=<id>)
+```
+
+Filene kopieres, og de andre utkastene kanselleres. Linjene og beløpene på dem følger
+ikke med, så behold det utkastet som er ført: e-fakturaen, eller det som er koblet
+til et innkjøp. To fakturaer er to bilag, også når de er like.
+
 **Kontroller utkastet før bokføring.** Les det tilbake, med linjene og
 MVA-kodene, i ett kall:
 
@@ -233,9 +247,12 @@ mot dokumentet:
   aktiveres eller kostnadsføres direkte, avgjøres av en terskel i
   skatteloven som endres. Slå opp grensen med `lov_oppslag` før du velger
   konto, også når du mener å vite den, og oppgi paragrafen.
-  Før aldri et kjøp på en avskrivningskonto (60xx). Har bilaget et forslag
-  om å aktivere, kan det ikke bokføres før brukeren har valgt «Aktiver» eller
-  «Kostnadsfør» på bilaget i Roret for web. Valget er brukerens.
+  Før aldri et kjøp på en avskrivningskonto (60xx). Har bilaget
+  `driftsmidler` med status `venter_paa_valget`, kan det ikke bokføres før
+  brukeren har valgt. Vis `forslag`, og spør om kjøpet skal aktiveres eller
+  kostnadsføres. Skal det aktiveres, spør også om det i `maa_sporre_om`: når
+  det ble tatt i bruk, og om en bil er en varebil eller personbil. Valget er
+  brukerens, og du sender det med når bilaget bokføres.
 - KID eller betalingsreferanse er med, ellers blir betalingen vanskelig.
 - Fakturaen er ikke registrert fra før. Står det noe i `mulige_dubletter`,
   vis det og spør før du bokfører.
@@ -257,11 +274,56 @@ MVA, totalt) og spør om utkastet skal bokføres. Ved ja:
 bokfor_bilag(move_id=<move_id>, company_id=<id>)
 ```
 
+Med et driftsmiddel følger valget med. `id` trengs bare når bilaget har flere:
+
+```
+bokfor_bilag(move_id=<move_id>, driftsmidler=[{"valg": "aktiver", "tatt_i_bruk": "YYYY-MM-DD", "type_bil": "varebil"}], company_id=<id>)
+bokfor_bilag(move_id=<move_id>, driftsmidler=[{"valg": "kostnadsfor"}], company_id=<id>)
+```
+
 Bokføringen blir som regel et forslag i Roret (Assistent → Til
 godkjenning), og bilaget bokføres når et menneske godkjenner. Har
 administratoren valgt «Bilag under grense» under Assistent → Konfigurasjon
 → Hva Assistent får gjøre, bokføres bilag under grensen med en gang. Grensen
 settes bare der, aldri herfra.
+
+**Flere bilag på én gang.** Er flere utkast kontrollert på samme måte, kan
+inntil 20 bokføres med ett kort:
+
+```
+bokfor_flere_bilag(move_ids=[<id>, <id>], company_id=<id>)
+```
+
+Alle bokføres, eller ingen. Er noe i veien for ett av dem, sier svaret hvilket
+og hva. Krever en konto en dimensjon som mangler, sett den med
+`fordel_analytisk` først.
+
+## Steg 3a: Er bilaget alt bokført?
+
+Et bokført bilag endres ikke. Finn det med `sok_bilag` eller `hent_bilag`, og
+velg veien etter hva som er feil (`roret-prinsipper` §4):
+
+```
+rett_bilag(move_id=<id>, linjer=[{"linje_id": <linja>, "konto": "<kontonr>", "tax_ids": [<id>]}], grunn="<hva som var feil>", company_id=<id>)
+rett_leverandorfaktura(invoice_id=<id>, forfall="YYYY-MM-DD", kid="<KID>", fakturanummer="<nr>", company_id=<id>)
+reverser_bilag(move_ids=[<id>], grunn="<hvorfor>", company_id=<id>)
+```
+
+- Ta bare med det som er feil. Linja med kostnaden rettes, og MVA-en følger med.
+- Kortet viser hver føring og om MVA-en å betale endres. Er MVA-meldingen for
+  terminen levert, føres rettingen i dag, og kortet sier fra. Si til brukeren at
+  den leverte meldingen kan trenge en ny utgave.
+- Forfallet og KID-en kan ikke endres når fakturaen ligger til betaling.
+  Betalingen har sin egen kopi.
+- Gjelder feilen mange bilag fra samme leverandør, finn dem med
+  `sok_posteringer` og vis lista før du foreslår noe.
+
+Mangler bilaget dokumentasjonen, legg filen ved. På et bokført bilag er det
+alltid et kort brukeren godkjenner:
+
+```
+legg_ved_bilag(move_id=<id>, vedlegg_ids=[<ir.attachment-id>], company_id=<id>)
+```
 
 ## Steg 3b: Betalt med kort? Koble mot banklinja
 
@@ -331,7 +393,8 @@ med `hent_dokumentmapper(company_id=<id>)` og spør hvis det er uklart.
   aldri med `slett_utkastfaktura`.
 - Fila går helst utenom samtalen: `lag_opplastingslenke` og `curl -T` når du
   har et skall.
-- Et bokført bilag rettes med kreditnota, aldri sletting (`roret-prinsipper` §4).
+- Et bokført bilag slettes og endres aldri. Det rettes med et nytt bilag
+  (steg 3a og `roret-prinsipper` §4).
 - Kontovalg som avhenger av en regel, og spørsmål om dokumentasjonskrav,
   oppbevaringstid eller fradragsrett for MVA: slå opp med `lov_oppslag` og
   oppgi paragrafen, også når du mener å vite svaret. Gjelder bilaget en

@@ -10,7 +10,7 @@
       "name": "roret",
       "source": "./roret",
       "description": "Roret Assistent: regnskap, bank, MVA, purring, lønn, salg, markedsføring, kundeservice, styrearbeid og flytting fra Tripletex, Fiken, PowerOffice og Uni Micro, med Claude som arbeidsflate.",
-      "version": "0.1.33",
+      "version": "0.1.35",
       "category": "productivity",
       "keywords": [
         "roret",

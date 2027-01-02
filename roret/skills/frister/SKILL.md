@@ -40,26 +40,21 @@ To regler som ofte er feil i gamle oversikter:
 
 ## Steg 2: Årsoppgjøret
 
-Resten av fristene for årsoppgjøret er ikke med i verktøyet. Har selskapet
-Styring, gir `styrets_oversikt(company_id=<id>)` dem slik Roret har regnet dem
-(generalforsamling, årsregnskap, skattemelding, innkallinger). Bruk dem når
-de finnes. Rapportene og skattemeldingen for et SkatteFUNN-prosjekt står begge
-steder. Vis dem én gang.
+```
+arsoppgjor_status(year=<året regnskapsåret slutter i>, company_id=<id>)
+```
 
-Ellers er dette de vanlige fristene for et selskap med kalenderår som
-regnskapsår. **Bekreft dem med `lov_oppslag` (eller skatteetaten.no og
-brreg.no) før de brukes som fasit**, og si fra hvis du ikke har kunnet
-bekrefte.
+`innsendinger` har frist, hjemmel og status for aksjonærregisteroppgaven,
+skattemeldingen, den ordinære generalforsamlingen og årsregnskapet. Den tar
+høyde for organisasjonsformen og for avvikende regnskapsår. Om våren er det
+fjoråret som gjelder. Ta bare med fristene her. Skal dere gå gjennom
+årsoppgjøret, bruk `arsoppgjor`.
 
-| Frist | Gjelder | Når |
-|---|---|---|
-| Aksjonærregisteroppgave | AS | 31. januar |
-| Skattemelding | AS og personlig næringsdrivende | 31. mai |
-| Ordinær generalforsamling | AS | Innen seks måneder etter regnskapsårets slutt (30. juni), aksjeloven § 5-5 |
-| Årsregnskap til Regnskapsregisteret | Regnskapspliktige (blant annet AS) | Senest én måned etter at det er fastsatt, regnskapsloven § 8-2. Vanligvis innen 31. juli |
+Har selskapet Styring, gir `styrets_oversikt(company_id=<id>)` også
+innkallingene til styremøter og generalforsamling.
 
-Har selskapet avvikende regnskapsår, gjelder ikke tabellen. Si det, og slå
-opp reglene.
+Har selskapet et prosjekt i SkatteFUNN, står rapportene og skattemeldingen også
+i `frister`. Vis hver frist én gang.
 
 ## Steg 3: Vis fristene
 

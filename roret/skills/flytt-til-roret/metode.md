@@ -448,7 +448,7 @@ grønn eller rød, og hvem som godkjente. Last den opp i arkivet med
 
 Når rapporten er godkjent, skal alt før byttedatoen låses, så ingen fører i
 migreringsperioden ved en feil. Brukeren setter låsedatoene selv: i Roret
-under Regnskap → Bokføring → Lås periode (rollen Regnskap), i Roret for Odoo
+under Økonomi → Bokføring → Lås periode (rollen Regnskap), i Roret for Odoo
 under Regnskap → Konfigurasjon → Innstillinger, Låsedatoer. `<D-1>` for
 regnskapet og for MVA. I Roret kan kunden bare flytte datoen framover, og å
 åpne perioden igjen gjør Roret, så lås først når rapporten er godkjent. Les

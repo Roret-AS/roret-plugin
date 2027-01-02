@@ -51,8 +51,13 @@ hent_purringer(company_id=<id>)
   nå, og hva som er i veien (`melding`). Les opp `melding` når noe er i veien.
 - `uavstemte_innbetalinger` over 0 betyr at en av fakturaene kan være betalt.
   Gjør steg 1 ferdig først.
-- `kunden_har_til_gode`: kunden har betalt for mye, eller har en kreditnota som
-  ikke er brukt. Avklar det før du purrer.
+- `kunden_har_til_gode`: en innbetaling eller kreditnota som ikke er koblet til en
+  faktura. Fakturaen kan være betalt, også når `kan_sendes_naa` er true. Finn den
+  med `hent_apne_poster(partner_id)`, og koble den med `lukk_poster` før du purrer.
+- `siste_varsel.status` «feilet»: e-posten kom ikke fram, og `feil` sier hvorfor.
+  Kunden har ikke fått varselet, så samme trinn står for tur igjen. Sjekk
+  e-postadressen med brukeren før du sender det på nytt. Det koster ikke et nytt
+  gebyr.
 
 Forklar på norsk hva som står for tur: påminnelse, purring med gebyr, eller
 inkassovarsel. Finnes ikke verktøyet, har kunden ikke purreløpet. Hopp til
@@ -64,8 +69,9 @@ Forsinkelsesrenten endres hvert halvår, purregebyret når inkassosatsen
 endres, og alt kan endres ved lovendringer. **Skriv aldri et beløp eller
 en prosent uten å ha slått det opp.** Har kunden purreløpet, står satsene som
 gjelder i dag, i `satser` i svaret fra `hent_purringer`. Er `satser_utdatert`
-ikke tom, har Finanstilsynet satt nye som ikke er lagt inn. Si det, og la
-brukeren legge dem inn før noe sendes, ellers blir kravet feil.
+ikke tom, er satsene for halvåret ikke lagt inn. Da regnes renten bare fram til
+halvårsskiftet, og krav med standardkompensasjon venter. Si det, og la brukeren
+legge dem inn før noe sendes.
 
 Ellers: `lov_oppslag("purregebyr og inkassovarsel, maksimalt gebyr og frister")`
 og `lov_oppslag("forsinkelsesrente sats")`. Oppgi lov og paragraf.

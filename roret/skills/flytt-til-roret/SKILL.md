@@ -141,13 +141,15 @@ Sjekk først at brukeren har Flytt regnskapsåret, før du sender hen til
 menyen:
 
 ```
-odoo_search_read("roret.migrering.kjoring", [], ["id"], limit=1, company_id=<C>)
+flyttestatus(company_id=<C>)
 ```
 
-- **En liste, også en tom:** menyvalget er der. Gå videre.
-- **Modellen finnes ikke:** Flytt regnskapsåret er ikke installert. En ny
-  tenant i Roret har det. En tenant fra før det kom i malen, får det av
-  Roret: be brukeren skrive til support@roret.no, og vent med steg 3.
+- **Et svar, også uten flyttinger:** menyvalget er der. Gå videre. Er noe alt
+  importert, står årene i `importert`.
+- **Verktøyet mangler, eller sier at det ikke er satt opp:** Flytt
+  regnskapsåret er ikke installert. En ny tenant i Roret har det. En tenant fra
+  før det kom i malen, får det av Roret: be brukeren skrive til
+  support@roret.no, og vent med steg 3.
 - **Tilgangsfeil:** brukeren mangler rollen Regnskap. I Roret gir Roret den
   (support@roret.no). I Roret for Odoo gjør administratoren det.
 
@@ -175,31 +177,32 @@ odoo_search_read("account.move", [["state", "=", "posted"], ["date", "<", "<før
      «Ikke bruk» på hver.
 3. Brukeren trykker «Start prøvekjøringen».
 
-Når statusen er «Prøvekjøringen er klar», leser du kjøringen og avvikene:
+Når prøvekjøringen er klar, leser du den:
 
 ```
-odoo_search_read("roret.migrering.kjoring", [["kilde", "=", "saft"], ["company_id", "=", <C>]], ["id", "tilstand", "saft_orgnr", "saft_selskap", "saft_kildesystem", "saft_fra", "saft_til", "saft_til_dato", "saft_mva_levert", "saft_mva_virkning", "saft_aapne", "saft_antall_bilag", "saft_uten_register", "saft_frarades", "saft_dokument_id"], order="id desc", limit=10, company_id=<C>)
-odoo_formatted_read_group("roret.migrering.avvik", [["kjoring_id", "=", <K>]], groupby=["alvor", "type"], aggregates=["__count"], company_id=<C>)
-odoo_search_read("roret.migrering.avvik", [["kjoring_id", "=", <K>]], ["alvor", "type", "ekstern_id", "melding"], limit=200, company_id=<C>)
+flyttestatus(company_id=<C>, limit=100)
 ```
 
-`alvor` er `feil` (blir ikke importert), `advarsel` (se på) eller `info`. Be
-brukeren lese «Det viktigste» øverst i rapporten sammen med deg, og
+Den gjeldende har `tilstand` lik `klar`. `viktigste` er setningene som står
+øverst i rapporten, og `avvik` har `feil` (blir ikke importert), `advarsel` (se
+på) og `info`. Er det flere avvik enn lista viser, leser brukeren dem under
+«Avvik» på kjøringen. Gå gjennom `viktigste` sammen, og be brukeren
 sammenligne resultatet, balansen og saldoene for bank, kundefordringer,
-leverandørgjeld og MVA med saldobalansen fra det gamle systemet.
+leverandørgjeld og MVA i rapporten med saldobalansen fra det gamle systemet.
 
 ⛔ **Stopp, og ta ut en ny fil,** når:
 
-- org.nr i fila ikke er selskapets,
-- `saft_uten_register` har en verdi: fila mangler kundene, leverandørene eller
-  begge. Den som tar ut fila, må ha tilgang til dem i det gamle systemet.
-  Tripletex sier ikke fra når den tilgangen mangler,
-- `saft_frarades` er sann av en annen grunn: saldoene i fila stemmer ikke med
-  bilagene i den, så fila kan mangle bilag,
-- perioden er feil, eller fila slutter før datoen dere skal importere til.
+- `ny_fil_anbefales` er sann. Da mangler fila kundene, leverandørene eller
+  begge, eller saldoene i den stemmer ikke med bilagene. `viktigste` sier hva.
+  Den som tar ut fila, må ha tilgang til kundene og leverandørene i det gamle
+  systemet. Tripletex sier ikke fra når den tilgangen mangler,
+- perioden er feil, eller fila slutter (`fila_slutter`) før datoen dere skal
+  importere til.
 
-**Rettes i Roret før importen** (steg 4): en arkivert konto, en konto med
-samme nummer som en systemkonto, og flere bankkontoer enn bankjournaler.
+Er `kan_importeres` usann, må noe **rettes i Roret før importen** (steg 4): en
+arkivert konto, en konto med samme nummer som en systemkonto, eller et valg som
+er endret etter prøvekjøringen. Flere bankkontoer enn bankjournaler rettes også
+der.
 
 Andre feil i regnskapet stopper ikke importen. Skriv dem på en **ryddeliste**
 (hva, bilag, beløp og termin) til steg 9.
@@ -250,8 +253,8 @@ Ta bare med punktene som gjelder. Er det ingen, trengs ikke e-posten.
 
 ## Steg 5: Importer det som er ferdig ført
 
-⛔ Vis før brukeren trykker: perioden, antall bilag, MVA-teksten fra
-`saft_mva_virkning`, saldoene som er sammenlignet, og avvikene som blir med.
+⛔ Vis før brukeren trykker: perioden, antall bilag, det `viktigste` sier om
+MVA, saldoene som er sammenlignet, og avvikene som blir med.
 Si at importen ikke kan angres. Får du ja, trykker **brukeren** «Importer nå»
 og leser dialogen.
 
@@ -269,9 +272,24 @@ datoen i meldingen, før det tidligere året prøvekjøres på nytt. Viser
 meldingen reverseringer som må bort, tas de først. Brukeren, og helst
 regnskapsføreren, gjør det i Roret.
 
-**Kontroller hver import** før den neste: les avvikene på nytt med kallet i
-steg 3, og sammenlign saldoene per siste importerte dag med saldobalansen fra
-det gamle systemet:
+**Kontroller hver import** før den neste:
+
+```
+flyttestatus(migration_id=<K>, limit=100, company_id=<C>)
+```
+
+- **`stemmer` er sann:** hver konto, hver kunde og leverandør, og MVA per termin
+  er lik det gamle systemet. Si det, og når det ble kontrollert.
+- **`stemmer` er usann:** vis avvikene i `kontoer`, `reskontro` og `mva`, størst
+  først. En konto med `stemmer_til_slutt` var ulik bare underveis i året. Finn
+  bilagene bak de andre før neste år importeres.
+- **`nye_bilag_etter_kontrollen` eller `endrede_bilag_etter_kontrollen` er over
+  null:** noe er ført eller endret i perioden etterpå. Brukeren trykker «Avstem
+  på nytt» på kjøringen, og du leser på nytt.
+- **`importert` har `hull`:** et år eller noen måneder mangler mellom årene.
+
+Kontrollen er mot SAF-T-fila. Sammenlign også saldoene per siste importerte dag
+med saldobalansen brukeren tok ut av det gamle systemet:
 
 ```
 odoo_formatted_read_group("account.move.line", [["parent_state", "=", "posted"], ["date", "<=", "<siste importerte dag>"], ["company_id", "=", <C>]], groupby=["account_id"], aggregates=["balance:sum"], context={"lang": "nb_NO"}, company_id=<C>)
@@ -332,16 +350,17 @@ kontrollsifferet stemmer.
 ## Steg 8: Avstem, godkjenn og lås
 
 Rapporten på kjøringen sammenligner hver konto per måned, hver kunde og
-leverandør, og MVA per termin med det gamle systemet. Gå gjennom:
+leverandør, og MVA per termin med det gamle systemet. Les den for alle årene med
+`flyttestatus(company_id=<C>, limit=100)`, og gå gjennom:
 
 | # | Kontroll | Slik |
 |---|---|---|
-| 1 | Ingen bilag ble stoppet | Ingen avvik med `alvor` lik `feil` |
+| 1 | Ingen bilag ble stoppet | `avvik.feil` er 0 for hvert år, og `importert` har ingen hull |
 | 2 | Saldoene per `<D-1>` er lik saldobalansen fra det gamle systemet | Kallet i steg 5, og rapporten |
-| 3 | Åpne poster per kunde og leverandør er lik listene | Rapporten. Stikkprøv de største, og alle over ett år |
+| 3 | Åpne poster per kunde og leverandør er lik listene | `aapne_poster` og `reskontro`. Stikkprøv de største, og alle over ett år |
 | 4 | Banksaldoen er lik kontoutskriften, i kontoens valuta | `likvidbeholdning(company_id=<C>, as_of_date="<D-1>")` |
-| 5 | MVA per termin er lik det gamle systemet | Rapporten. Er terminen delt ved byttet, sammenlignes den til og med `<D-1>` |
-| 6 | De leverte terminene er registrert | Rapporten. Står det «Ikke registrert», fører brukeren beløpet fra kvitteringen |
+| 5 | MVA per termin er lik det gamle systemet | `mva`. Er terminen delt ved byttet, sammenlignes den til og med `<D-1>` |
+| 6 | De leverte terminene er registrert | `registrert_som_levert` i `mva`. Er den usann, fører brukeren beløpet fra kvitteringen |
 
 Betalingene i historikken er koblet mot de eldste postene først, ikke slik det
 gamle systemet hadde dem. Lista over åpne fakturaer er derfor fasiten for hva
@@ -363,9 +382,16 @@ Roret-kunde kan ikke flytte datoen tilbake selv. Finn datoen for hver lås:
   avslutningsbilaget dateres da.
 - **Rettelser:** en periode som skal rettes i steg 9, låses etterpå.
 
-⛔ Vis de to datoene og hva som gjenstår før resten kan låses. Brukeren låser
-under Regnskap → Bokføring → Lås periode. I Roret for Odoo gjøres det under
-Regnskap → Konfigurasjon → Innstillinger, Låsedatoer. Les datoene tilbake:
+⛔ Vis de to datoene og hva som gjenstår før resten kan låses. Etter ja lager du
+forslaget, og brukeren godkjenner det i Roret:
+
+```
+laas_periode(regnskap_til="<dato>", mva_til="<dato>", company_id=<C>)
+```
+
+Brukeren kan også låse selv under Økonomi → Bokføring → Lås periode. I Roret for
+Odoo finnes ikke verktøyet. Der låser brukeren under Regnskap → Konfigurasjon →
+Innstillinger, Låsedatoer. Les datoene tilbake:
 
 ```
 odoo_search_read("res.company", [["id", "=", <C>]], ["fiscalyear_lock_date", "tax_lock_date"])
