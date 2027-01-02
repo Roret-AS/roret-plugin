@@ -96,9 +96,9 @@ avvikene. Blokkerende avvik må rettes før innsending.
 
 Si tydelig hva som gjenstår, og hvor:
 
-1. Åpne **Regnskap → Rapportering → MVA og skatt → MVA-meldinger** og
-   meldingen for terminen. Hovedmenyen kan hete Fakturering i stedet for
-   Regnskap, og menyen vises bare for brukere med full regnskapstilgang.
+1. Åpne **Økonomi → MVA** og meldingen for terminen. I Roret for Odoo
+   ligger den under Regnskap → Rapportering. Alle som kan lese regnskapet, ser
+   meldingen, men bare den med full regnskapstilgang kan sende den.
 2. Kontroller spesifikasjonen og eventuelle merknader.
 3. Trykk **Send inn** og logg inn med ID-porten (for eksempel BankID).
    Personen må ha rett til å sende MVA-melding for selskapet i Altinn.
